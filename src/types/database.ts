@@ -736,6 +736,255 @@ export type Database = {
         };
         Relationships: [];
       };
+      clubs: {
+        Row: {
+          id: string;
+          name: string;
+          category:
+            | "technical"
+            | "cultural"
+            | "sports"
+            | "literary"
+            | "social"
+            | "other";
+          description: string | null;
+          faculty_advisor_id: string | null;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          category?:
+            | "technical"
+            | "cultural"
+            | "sports"
+            | "literary"
+            | "social"
+            | "other";
+          description?: string | null;
+          faculty_advisor_id?: string | null;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          category?:
+            | "technical"
+            | "cultural"
+            | "sports"
+            | "literary"
+            | "social"
+            | "other";
+          description?: string | null;
+          faculty_advisor_id?: string | null;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      club_events: {
+        Row: {
+          id: string;
+          club_id: string;
+          title: string;
+          description: string | null;
+          event_date: string;
+          start_time: string | null;
+          end_time: string | null;
+          venue: string | null;
+          registration_limit: number | null;
+          is_published: boolean;
+          poster_path: string | null;
+          created_by: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          club_id: string;
+          title: string;
+          description?: string | null;
+          event_date: string;
+          start_time?: string | null;
+          end_time?: string | null;
+          venue?: string | null;
+          registration_limit?: number | null;
+          is_published?: boolean;
+          poster_path?: string | null;
+          created_by: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          club_id?: string;
+          title?: string;
+          description?: string | null;
+          event_date?: string;
+          start_time?: string | null;
+          end_time?: string | null;
+          venue?: string | null;
+          registration_limit?: number | null;
+          is_published?: boolean;
+          poster_path?: string | null;
+          created_by?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      event_registrations: {
+        Row: {
+          id: string;
+          event_id: string;
+          user_id: string;
+          status: "registered" | "cancelled";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          event_id: string;
+          user_id: string;
+          status?: "registered" | "cancelled";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          event_id?: string;
+          user_id?: string;
+          status?: "registered" | "cancelled";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      exams: {
+        Row: {
+          id: string;
+          title: string;
+          academic_term_id: string | null;
+          exam_type: "minor" | "major" | "practical" | "viva" | "other";
+          starts_on: string | null;
+          ends_on: string | null;
+          results_published: boolean;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          academic_term_id?: string | null;
+          exam_type?: "minor" | "major" | "practical" | "viva" | "other";
+          starts_on?: string | null;
+          ends_on?: string | null;
+          results_published?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          academic_term_id?: string | null;
+          exam_type?: "minor" | "major" | "practical" | "viva" | "other";
+          starts_on?: string | null;
+          ends_on?: string | null;
+          results_published?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      exam_schedules: {
+        Row: {
+          id: string;
+          exam_id: string;
+          subject_id: string;
+          branch_id: string | null;
+          exam_date: string;
+          start_time: string;
+          end_time: string;
+          room: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          exam_id: string;
+          subject_id: string;
+          branch_id?: string | null;
+          exam_date: string;
+          start_time: string;
+          end_time: string;
+          room?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          exam_id?: string;
+          subject_id?: string;
+          branch_id?: string | null;
+          exam_date?: string;
+          start_time?: string;
+          end_time?: string;
+          room?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      exam_results: {
+        Row: {
+          id: string;
+          exam_id: string;
+          subject_id: string;
+          student_id: string;
+          marks_obtained: number;
+          max_marks: number;
+          grade: string | null;
+          remarks: string | null;
+          entered_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          exam_id: string;
+          subject_id: string;
+          student_id: string;
+          marks_obtained: number;
+          max_marks: number;
+          grade?: string | null;
+          remarks?: string | null;
+          entered_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          exam_id?: string;
+          subject_id?: string;
+          student_id?: string;
+          marks_obtained?: number;
+          max_marks?: number;
+          grade?: string | null;
+          remarks?: string | null;
+          entered_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {

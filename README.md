@@ -137,6 +137,7 @@ Health check: `GET /api/health` returns `{ status, service, supabaseConfigured, 
    - `supabase/migrations/0002_campus_info_core.sql`
    - `supabase/migrations/0003_academic_workflows.sql` (also provisions private Storage bucket `academic-resources` with signed-URL policies)
    - `supabase/migrations/0004_student_services.sql` (also provisions private Storage buckets `id-photos` and `fee-receipts`, plus SHA-256 token-hashed `student_id_cards`)
+   - `supabase/migrations/0005_community_and_exams.sql` (adds `clubs`, `club_events`, `event_registrations`, `exams`, `exam_schedules`, `exam_results`, and public `club-media` poster bucket)
 4. Self-registration strictly creates unverified `student` profiles. To promote your first administrator safely (never commit real emails to Git), run in the Supabase SQL Editor after signing up:
 
 ```sql
