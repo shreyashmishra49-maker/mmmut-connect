@@ -5,7 +5,6 @@ import {
   CalendarDays,
   Clock,
   LayoutDashboard,
-  MapPin,
   ShieldCheck,
 } from "lucide-react";
 import { CAMPUS_MODULES } from "@/lib/constants/modules";
@@ -14,19 +13,10 @@ import { getCurrentSession } from "@/lib/auth/session";
 import { listNotices } from "@/features/notices/queries";
 import { getClubsAndEventsData } from "@/features/clubs/queries";
 import { ModuleIcon } from "@/components/layout/module-icon";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export const dynamic = "force-dynamic";
-
-const TOP_NAV = [
-  { href: "/", label: "Home" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/resources", label: "Digital Library" },
-  { href: "/notices", label: "Notices" },
-  { href: "/timetable", label: "Timetable" },
-  { href: "/calendar", label: "Calendar" },
-  { href: "/clubs", label: "Events" },
-  { href: "/exams", label: "Exams" },
-] as const;
 
 const ESSENTIAL_RESOURCES = [
   {
@@ -142,43 +132,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f3f4f6] text-[#102a43]">
-      {/* Sticky Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#c3cad0]/70 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#102a43] text-xs font-bold tracking-tight text-white shadow-sm">
-              MC
-            </span>
-            <div className="leading-tight">
-              <p className="text-sm font-bold tracking-tight text-[#102a43]">
-                MMMUT UniConnect
-              </p>
-              <p className="text-[11px] text-[#647585]">Digital Campus Hub</p>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-1 lg:flex">
-            {TOP_NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-[#102a43]/80 transition hover:bg-[#dbeafe]/60 hover:text-[#102a43]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2.5">
-            <Link
-              href={session ? "/dashboard" : "/login"}
-              className="rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8]"
-            >
-              {session ? "Open Portal" : "Login Now"}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         {/* Hero Band */}
@@ -451,71 +405,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      {/* Deep Navy Footer */}
-      <footer className="bg-[#102a43] text-[#dbeafe]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563eb] text-xs font-bold text-white">
-                MC
-              </span>
-              <span className="text-base font-bold text-white">
-                MMMUT UniConnect
-              </span>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#c3cad0]">
-              Unified access to academic resources, announcements, schedules,
-              and student services for the MMMUT community.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">
-              Institution
-            </h3>
-            <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#c3cad0]">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#60a5fa]" aria-hidden="true" />
-              <span>
-                Madan Mohan Malaviya University of Technology
-                <br />
-                Gorakhpur, Uttar Pradesh - 273010, India
-              </span>
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">
-              Our Mission
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[#c3cad0]">
-              Empowering students, faculty, and administrators through a secure,
-              centralized digital campus platform built with modern web
-              architecture.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[#dbeafe]">
-              <Link href="/dashboard" className="hover:text-white hover:underline">
-                Portal
-              </Link>
-              <Link href="/login" className="hover:text-white hover:underline">
-                Sign In
-              </Link>
-              <Link href="/register" className="hover:text-white hover:underline">
-                Register
-              </Link>
-              <Link href="/api/health" className="hover:text-white hover:underline">
-                System Status
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-6 py-4 text-xs text-[#c3cad0]">
-            <span>© 2026 MMMUT UniConnect. Unified Digital Campus Ecosystem.</span>
-            <span>Secured with Supabase Auth &amp; Row Level Security</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
