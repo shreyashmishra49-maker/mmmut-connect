@@ -143,44 +143,56 @@ export default async function DashboardPage() {
     : CAMPUS_MODULES;
 
   return (
-    <div className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10 sm:py-16">
-      {/* Exact 2-Column Split Hero matching Wix dashboard.png */}
-      <section className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+    <div className="mx-auto max-w-[1360px] space-y-12 px-6 py-10 sm:px-10 sm:py-14">
+      {/* 2-Column Split Hero over frosted glass card */}
+      <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white/84 p-8 shadow-xl backdrop-blur-md sm:p-12">
+        {/* Subtle campus accent photo inside dashboard hero */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/backdrops/bg-campus-courtyard.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-14"
+        />
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
+          <span className="inline-flex rounded-full bg-[#eef4ff] px-3 py-1 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
+            Student Portal Overview
+          </span>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
             {session?.profile?.full_name
               ? `Welcome back, ${session.profile.full_name}`
               : "Welcome back"}
           </h1>
 
-          {/* Exact 2×2 Borderless KPI Grid matching Wix dashboard.png */}
-          <div className="mt-10 grid grid-cols-2 gap-x-10 gap-y-10 sm:max-w-lg">
-            <div>
-              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+          {/* 2×2 KPI Grid */}
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:max-w-lg">
+            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 shadow-sm">
+              <p className="text-[11px] font-medium tracking-wider text-[#647585] uppercase">
                 Current GPA
               </p>
               <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
                 {gpaValue}
               </p>
             </div>
-            <div>
-              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 shadow-sm">
+              <p className="text-[11px] font-medium tracking-wider text-[#647585] uppercase">
                 Attendance
               </p>
               <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
                 {attendanceValue}
               </p>
             </div>
-            <div>
-              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 shadow-sm">
+              <p className="text-[11px] font-medium tracking-wider text-[#647585] uppercase">
                 Earned Credits
               </p>
               <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
                 {creditsValue}
               </p>
             </div>
-            <div>
-              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 shadow-sm">
+              <p className="text-[11px] font-medium tracking-wider text-[#647585] uppercase">
                 New Notices
               </p>
               <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
@@ -190,10 +202,10 @@ export default async function DashboardPage() {
           </div>
 
           {!session ? (
-            <div className="mt-10">
+            <div className="mt-8">
               <Link
                 href="/login"
-                className="inline-flex rounded-full bg-[#2563eb] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+                className="inline-flex rounded-full bg-[#2563eb] px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#1d4ed8]"
               >
                 Login Now
               </Link>
@@ -202,28 +214,28 @@ export default async function DashboardPage() {
         </div>
 
         <div className="flex justify-center lg:justify-end">
-          {/* Exact vertical rounded portrait card matching Wix dashboard.png */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/wix/dash-student.jpg"
             alt="MMMUT Campus Student"
-            className="aspect-[3/4] w-full max-w-[380px] rounded-[24px] object-cover shadow-2xl"
+            className="aspect-[3/4] w-full max-w-[340px] rounded-[24px] object-cover shadow-2xl ring-4 ring-white/80"
           />
+        </div>
         </div>
       </section>
 
-      {/* Exact Campus Activity Feed matching Wix dashboard.png */}
-      <section className="mt-20">
+      {/* Campus Activity Feed */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-10">
         <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
           Campus Activity Feed
         </h2>
 
-        <div className="mt-8 border-t border-[#4b5563]/60">
+        <div className="mt-8 border-t border-[#4b5563]/35">
           {feedToRender.map((item, idx) => (
             <Link
               key={"id" in item ? item.id : `slot-${idx}`}
               href={item.href}
-              className="flex flex-wrap items-center justify-between gap-4 border-b border-[#4b5563]/60 py-5 transition hover:bg-[#f3f4f6]/60 sm:px-1"
+              className="flex flex-wrap items-center justify-between gap-4 border-b border-[#4b5563]/25 py-5 transition hover:bg-[#eef4ff]/60 sm:px-3"
             >
               <div className="flex items-center gap-8 sm:gap-14">
                 <span className="w-16 shrink-0 text-sm font-bold tracking-wide text-[#2563eb] uppercase">
@@ -244,8 +256,8 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      {/* Clean Quick-Links Strip for All Portal Modules */}
-      <section className="mt-16 border-t border-[#e5e7eb] pt-10">
+      {/* Quick-Links Strip for All Portal Modules */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-6 shadow-md backdrop-blur-md sm:p-8">
         <p className="text-xs font-semibold tracking-wider text-[#647585] uppercase">
           Portal Services
         </p>
@@ -254,7 +266,7 @@ export default async function DashboardPage() {
             <Link
               key={mod.id}
               href={mod.href}
-              className="rounded-full border border-[#c3cad0] bg-white px-4 py-1.5 text-xs font-medium text-[#102a43] transition hover:border-[#2563eb] hover:text-[#2563eb]"
+              className="rounded-full border border-[#c3cad0] bg-white/95 px-4 py-1.5 text-xs font-medium text-[#102a43] transition hover:border-[#2563eb] hover:bg-[#eef4ff] hover:text-[#2563eb]"
             >
               {mod.title}
             </Link>

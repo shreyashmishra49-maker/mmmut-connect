@@ -7,6 +7,7 @@ import { EXAM_TYPE_LABELS } from "@/features/exams/schemas";
 import { ExamForm } from "@/features/exams/components/exam-form";
 import { ExamResultForm } from "@/features/exams/components/exam-result-form";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Examination Portal",
@@ -32,20 +33,17 @@ export default async function ExamsPage() {
       };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
-          <GraduationCap className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">
-            Examination Portal
-          </h1>
-          <p className="text-xs text-slate-500">
-            Schedules, faculty mark entry, and admin-gated result publishing.
-          </p>
-        </div>
-      </header>
+    <div className="mx-auto max-w-6xl space-y-8 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/wix/lib-1.jpg"
+        imageAlt="University Examination Portal"
+        eyebrow="Assessments"
+        icon={<GraduationCap className="h-5 w-5" aria-hidden="true" />}
+        title="Examination Portal"
+        description="Examination schedules, faculty mark entry, and admin-gated result publishing."
+      />
+
+      <div className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
 
       {!supabaseReady ? (
         <SupabaseSetupBanner moduleName="Examination Portal" />
@@ -202,6 +200,7 @@ export default async function ExamsPage() {
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 }

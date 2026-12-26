@@ -9,7 +9,7 @@ export default function PortalLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#102a43]">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#102a43]">
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />

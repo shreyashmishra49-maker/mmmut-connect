@@ -7,6 +7,7 @@ import { revokeIdCardAction } from "@/features/id-card/actions";
 import { IssueCardForm } from "@/features/id-card/components/issue-card-form";
 import { SampleDigitalId } from "@/features/id-card/components/sample-digital-id";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Digital Student ID",
@@ -24,25 +25,23 @@ export default async function IdCardPage() {
     : { ownCard: null, allCards: [], branchName: null, error: undefined };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-6 py-12 sm:px-10">
-      <header className="text-center">
-        <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
-          <IdCard className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Digital Student ID
-        </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4b5563]">
-          Complete front-and-back digital identity card with QR verification,
-          authorized issuing details, and live status checks.
-        </p>
-      </header>
+    <div className="mx-auto max-w-6xl space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/backdrops/bg-campus-courtyard.jpg"
+        imageAlt="Indian University Courtyard Plaza"
+        eyebrow="Identity"
+        icon={<IdCard className="h-5 w-5" aria-hidden="true" />}
+        title="Digital Student ID"
+        description="Complete front-and-back digital identity card with QR verification, authorized issuing details, and live status checks."
+      />
 
       {/* Interactive Sample / Demo Digital Student ID + Verification Simulator */}
-      <SampleDigitalId />
+      <div className="rounded-[24px] border border-white/80 bg-white/86 p-5 shadow-md backdrop-blur-md sm:p-8">
+        <SampleDigitalId />
+      </div>
 
       {/* Live Supabase-Issued Official Digital ID Section */}
-      <section className="space-y-6 border-t border-[#e5e7eb] pt-10">
+      <section className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
         <div>
           <h2 className="text-xl font-bold text-[#102a43]">
             Your Official Issued ID Card (Supabase)

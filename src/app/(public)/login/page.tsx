@@ -18,8 +18,18 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f3f4f6] px-6 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#c3cad0] bg-white p-8 shadow-sm">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-12">
+      {/* Dedicated crisp campus courtyard backdrop for sign-in */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/backdrops/bg-campus-courtyard.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0b1f38]/55 via-[#eef4ff]/52 to-white/65 backdrop-blur-[2px]" />
+      </div>
+      <div className="w-full max-w-md rounded-2xl border border-white/80 bg-white/92 p-8 shadow-2xl backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm">
             <Lock className="h-5 w-5" aria-hidden="true" />

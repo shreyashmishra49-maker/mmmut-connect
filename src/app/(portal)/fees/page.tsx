@@ -10,6 +10,7 @@ import { InvoiceForm } from "@/features/fees/components/invoice-form";
 import { PaymentForm } from "@/features/fees/components/payment-form";
 import { SampleFeeExplorer } from "@/features/fees/components/sample-fee-explorer";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Fee Dashboard",
@@ -53,25 +54,23 @@ export default async function FeesPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-6 py-12 sm:px-10">
-      <header className="text-center">
-        <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
-          <Wallet className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Fee Dashboard
-        </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4b5563]">
-          Branch, year, and semester-wise academic, hostel/day-scholar, and
-          activity fee breakdown with past payment history and private receipts.
-        </p>
-      </header>
+    <div className="mx-auto max-w-6xl space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/backdrops/campus-main.jpg"
+        imageAlt="University Administrative Campus Building"
+        eyebrow="Finance"
+        icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
+        title="Fee Dashboard"
+        description="Branch, year, and semester-wise academic, hostel/day-scholar, and activity fee breakdown with past payment history and private receipts."
+      />
 
       {/* Interactive Branch × Year × Semester × Hosteller/Day Scholar Explorer */}
-      <SampleFeeExplorer />
+      <div className="rounded-[24px] border border-white/80 bg-white/88 p-5 shadow-md backdrop-blur-md sm:p-8">
+        <SampleFeeExplorer />
+      </div>
 
       {/* Live Supabase Official Fee Ledger Section */}
-      <section className="space-y-6 border-t border-[#e5e7eb] pt-10">
+      <section className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
         <div>
           <h2 className="text-xl font-bold text-[#102a43]">
             Official Fee Ledger &amp; Private Receipts (Supabase)

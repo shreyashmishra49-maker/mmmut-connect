@@ -64,7 +64,7 @@ export function HeaderMenu({
           />
 
           {/* Wide multi-column dropdown panel — all categories visible at once */}
-          <div className="relative z-10 max-h-[85vh] overflow-y-auto border-b border-[#c3cad0] bg-white shadow-xl">
+          <div className="relative z-10 max-h-[85vh] overflow-y-auto border-b border-white/70 bg-white/94 shadow-xl backdrop-blur-lg">
             <div className="mx-auto max-w-[1440px] px-6 py-7 sm:px-10">
               <div className="grid gap-8 md:grid-cols-[1.2fr_1.2fr_0.7fr]">
                 {/* Column 1: Navigation (3x3 / 2-col grid so all 9 visible at once) */}

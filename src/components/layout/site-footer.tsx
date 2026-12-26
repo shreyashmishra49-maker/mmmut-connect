@@ -3,7 +3,7 @@ import { GraduationCap, Users } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-white text-[#102a43]">
+    <footer className="border-t border-white/70 bg-white/84 text-[#102a43] backdrop-blur-md">
       <div className="mx-auto max-w-[1440px] px-6 pt-16 pb-10 sm:px-10">
         <div className="grid gap-10 md:grid-cols-4">
           {/* Col 1: Logo */}

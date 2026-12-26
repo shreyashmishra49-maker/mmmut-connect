@@ -22,7 +22,7 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
+  --background: #f4f7fb;
   --foreground: #102a43;
 }
 
@@ -31,4 +31,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Soft frosted surface helper for cards sitting over the global campus backdrop */
+.portal-surface {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
 }

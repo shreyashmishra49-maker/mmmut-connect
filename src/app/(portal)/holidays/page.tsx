@@ -4,6 +4,7 @@ import { listHolidays } from "@/features/holidays/queries";
 import { deleteHolidayAction } from "@/features/holidays/actions";
 import { HOLIDAY_CATEGORY_LABELS } from "@/features/holidays/schemas";
 import { HolidayForm } from "@/features/holidays/components/holiday-form";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 import {
   UP_CALENDAR_2027,
   UP_CALENDAR_2027_FOOTNOTE,
@@ -25,24 +26,20 @@ export default async function HolidaysPage() {
     : { items: [], error: undefined };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-6 py-12 sm:px-10">
-      <header className="text-center">
-        <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
-          <Sun className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Holidays 2027
-        </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4b5563]">
-          Official Uttar Pradesh 2027 holiday list organized month by month,
-          plus any additional university-specific holidays managed by admins.
-        </p>
-      </header>
+    <div className="mx-auto max-w-5xl space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/backdrops/bg-campus-courtyard.jpg"
+        imageAlt="Sunlit Indian University Courtyard"
+        eyebrow="Holidays"
+        icon={<Sun className="h-5 w-5" aria-hidden="true" />}
+        title="Holidays 2027"
+        description="Official Uttar Pradesh 2027 holiday list organized month by month, plus any additional university-specific holidays managed by admins."
+      />
 
       {isAdmin ? <HolidayForm /> : null}
 
       {/* Official Month-by-Month List from attached UP 2027 PDF */}
-      <section className="space-y-5">
+      <section className="space-y-5 rounded-[24px] border border-white/80 bg-white/86 p-6 shadow-md backdrop-blur-md sm:p-8">
         <div className="grid gap-5 md:grid-cols-2">
           {UP_CALENDAR_2027.map((month) => (
             <article

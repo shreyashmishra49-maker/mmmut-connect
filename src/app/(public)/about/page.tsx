@@ -1,5 +1,7 @@
+import { Info } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "About Us",
@@ -33,36 +35,32 @@ const STORY_ROWS = [
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#102a43]">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#102a43]">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-16 sm:px-10">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-            The Story of UniConnect
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b5563]">
-            MMMUT UniConnect was established to transform the academic
-            experience at Madan Mohan Malaviya University of Technology. Our
-            platform bridges the coordination gap between students and faculty,
-            providing a centralized hub for innovation, resource sharing, and
-            modern campus communication.
-          </p>
-        </div>
+      <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-12 px-6 py-10 sm:px-10">
+        <FeatureBanner
+          imageSrc="/backdrops/campus-main.jpg"
+          imageAlt="Sunlit Indian Engineering College Campus"
+          eyebrow="About"
+          icon={<Info className="h-5 w-5" aria-hidden="true" />}
+          title="The Story of UniConnect"
+          description="MMMUT UniConnect bridges the coordination gap between students and faculty with a unified hub for innovation, resource sharing, and campus communication."
+        />
 
-        {/* Exact 3 Alternating Zig-Zag Rows matching Wix about-us.png */}
-        <div className="mt-16 space-y-20">
+        {/* 3 Alternating Zig-Zag Rows in frosted cards */}
+        <div className="space-y-8">
           {STORY_ROWS.map((row) => (
             <section
               key={row.title}
-              className="grid items-center gap-12 lg:grid-cols-2"
+              className="grid items-center gap-10 rounded-[24px] border border-white/80 bg-white/86 p-6 shadow-md backdrop-blur-md sm:p-10 lg:grid-cols-2"
             >
               <div className={row.reverse ? "lg:order-2" : ""}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={row.img}
                   alt={row.title}
-                  className="aspect-[16/11] w-full object-cover shadow-sm"
+                  className="aspect-[16/11] w-full rounded-2xl object-cover shadow-sm"
                 />
               </div>
               <div className={row.reverse ? "lg:order-1" : ""}>

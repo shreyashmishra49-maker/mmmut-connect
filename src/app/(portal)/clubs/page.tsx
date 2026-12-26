@@ -10,6 +10,7 @@ import { CLUB_CATEGORY_LABELS } from "@/features/clubs/schemas";
 import { ClubForm } from "@/features/clubs/components/club-form";
 import { ClubEventForm } from "@/features/clubs/components/event-form";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Clubs & Events",
@@ -29,20 +30,17 @@ export default async function ClubsPage() {
     : { clubs: [], events: [], error: undefined };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
-          <Users className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">
-            Clubs &amp; Events
-          </h1>
-          <p className="text-xs text-slate-500">
-            Campus societies, event approvals, and student registrations.
-          </p>
-        </div>
-      </header>
+    <div className="mx-auto max-w-6xl space-y-8 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/wix/event-1.jpg"
+        imageAlt="University Cultural and Technical Clubs"
+        eyebrow="Campus Life"
+        icon={<Users className="h-5 w-5" aria-hidden="true" />}
+        title="Clubs & Events"
+        description="Campus societies, technical symposiums, cultural fests, event approvals, and student registrations."
+      />
+
+      <div className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
 
       {!supabaseReady ? (
         <SupabaseSetupBanner moduleName="Clubs & Events" />
@@ -184,6 +182,7 @@ export default async function ClubsPage() {
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 }

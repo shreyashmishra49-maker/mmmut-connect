@@ -1,5 +1,7 @@
+import { HelpCircle } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Helpdesk & Support",
@@ -32,20 +34,28 @@ const FAQS = [
 
 export default function ContactPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#102a43]">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#102a43]">
       <SiteHeader />
 
-      <main className="flex-1">
-        {/* Exact 2-Column Split matching Wix contact.png */}
-        <section className="mx-auto grid max-w-[1360px] gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2">
-          <div className="pt-4">
-            <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-              Helpdesk &amp; Support
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4b5563]">
-              Have questions about your portal, academic records, or campus
-              life? Our dedicated support team is here to ensure your MMMUT
-              experience is seamless and productive.
+      <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-12 px-6 py-10 sm:px-10">
+        <FeatureBanner
+          imageSrc="/wix/about-3.jpg"
+          imageAlt="Campus Helpdesk and Support"
+          eyebrow="Support"
+          icon={<HelpCircle className="h-5 w-5" aria-hidden="true" />}
+          title="Helpdesk & Support"
+          description="Have questions about your portal, academic records, or campus life? Our dedicated support team is here to assist you."
+        />
+
+        {/* 2-Column Split inside frosted panel */}
+        <section className="grid gap-12 rounded-[24px] border border-white/80 bg-white/88 p-8 shadow-md backdrop-blur-md sm:p-10 lg:grid-cols-2">
+          <div className="pt-2">
+            <h2 className="text-2xl font-bold tracking-tight text-[#102a43] sm:text-3xl">
+              Reach Our Team
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#4b5563]">
+              Reach out for technical assistance, account verification, or
+              general campus portal inquiries.
             </p>
 
             <div className="mt-10 space-y-6 text-sm">
@@ -169,8 +179,8 @@ export default function ContactPage() {
           </form>
         </section>
 
-        {/* Exact Hairline-Divided FAQs matching Wix contact.png */}
-        <section className="mx-auto max-w-4xl px-6 py-16">
+        {/* Hairline-Divided FAQs inside frosted panel */}
+        <section className="mx-auto max-w-4xl rounded-[24px] border border-white/80 bg-white/88 p-8 shadow-md backdrop-blur-md sm:p-10">
           <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
             Portal Support &amp; FAQs
           </h2>

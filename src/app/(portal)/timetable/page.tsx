@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
+import { CalendarRange, Trash2 } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth/session";
 import { listTimetableData } from "@/features/timetable/queries";
 import { deleteTimetableSlotAction } from "@/features/timetable/actions";
 import { DAYS_OF_WEEK } from "@/features/timetable/schemas";
 import { TimetableSlotForm } from "@/features/timetable/components/timetable-slot-form";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Class Schedule",
@@ -50,34 +51,30 @@ export default async function TimetablePage() {
   const weekdays = DAYS_OF_WEEK.slice(0, 5);
 
   return (
-    <div className="bg-white">
-      {/* Centered Class Schedule Heading matching Wix timetable.png */}
-      <section className="mx-auto max-w-[1360px] px-6 pt-16 pb-10 text-center sm:px-10">
-        <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Class Schedule
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-[#4b5563]">
-          Access the detailed weekly academic timetable for your department and
-          semester.
-        </p>
-      </section>
+    <div className="mx-auto max-w-[1360px] space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/wix/res-timetable.jpg"
+        imageAlt="Class Schedule and Timetable"
+        eyebrow="Timetable"
+        icon={<CalendarRange className="h-5 w-5" aria-hidden="true" />}
+        title="Class Schedule"
+        description="Access the detailed weekly academic timetable for your department and semester."
+      />
 
       {isAdmin ? (
-        <section className="mx-auto max-w-[1360px] px-6 pb-8 sm:px-10">
+        <section>
           <TimetableSlotForm sections={sections} subjects={subjects} />
         </section>
       ) : null}
 
       {error ? (
-        <div className="mx-auto max-w-[1360px] px-6 pb-6 sm:px-10">
-          <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
-            Could not load timetable: {error}
-          </p>
-        </div>
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+          Could not load timetable: {error}
+        </p>
       ) : null}
 
-      {/* Exact Borderless 5-Column Weekday Grid matching Wix timetable.png */}
-      <section className="mx-auto max-w-[1360px] px-6 pb-20 sm:px-10">
+      {/* 5-Column Weekday Grid inside frosted panel */}
+      <section className="rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {weekdays.map((day) => {
             const daySlots = slots.filter((s) => s.day_of_week === day.value);
@@ -128,9 +125,9 @@ export default async function TimetablePage() {
         </div>
       </section>
 
-      {/* Exact Official Timetables Gray Band matching Wix timetable.png */}
-      <section className="bg-[#f3f4f6] py-16">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10">
+      {/* Official Timetables Frosted Band */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-10">
+        <div>
           <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
             Official Timetables
           </h2>

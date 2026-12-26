@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
+import { Bell, Trash2 } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth/session";
 import { listNotices } from "@/features/notices/queries";
 import { deleteNoticeAction } from "@/features/notices/actions";
 import { NOTICE_CATEGORY_LABELS } from "@/features/notices/schemas";
 import { NoticeForm } from "@/features/notices/components/notice-form";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Official Notice Board",
@@ -103,54 +104,49 @@ export default async function NoticesPage({
   const archive = hasLive ? items.slice(5) : [];
 
   return (
-    <div className="bg-white">
-      {/* Centered Hero & Exact Pill Search Bar with inline "All Categories" button */}
-      <section className="mx-auto max-w-[1360px] px-6 pt-16 pb-10 text-center sm:px-10">
-        <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Official Notice Board
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b5563]">
-          Stay informed with the latest official announcements, circulars, and
-          departmental notifications from the Madan Mohan Malaviya University of
-          Technology campus portal.
-        </p>
-
+    <div className="mx-auto max-w-[1360px] space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/wix/about-2.jpg"
+        imageAlt="Campus Announcements and Notices"
+        eyebrow="Circulars"
+        icon={<Bell className="h-5 w-5" aria-hidden="true" />}
+        title="Official Notice Board"
+        description="Stay informed with the latest official announcements, circulars, and departmental notifications from the campus portal."
+      >
         <form
           action="/notices"
           method="get"
-          className="mx-auto mt-10 flex max-w-3xl items-center overflow-hidden rounded-full border border-[#c3cad0] bg-white p-1.5 shadow-sm"
+          className="mx-auto flex max-w-2xl items-center overflow-hidden rounded-full border border-white/40 bg-white/95 p-1.5 shadow-md"
         >
           <input
             name="q"
             defaultValue={q ?? ""}
             placeholder="Search notices by title or category..."
-            className="min-w-0 flex-1 bg-transparent px-5 py-2.5 text-sm text-[#102a43] placeholder:text-[#9ca3af] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-5 py-2.5 text-sm text-[#102a43] placeholder:text-[#647585] focus:outline-none"
           />
           <Link
             href="/notices"
-            className="shrink-0 rounded-full border border-[#2563eb] bg-[#eef4ff] px-5 py-2 text-xs font-medium text-[#2563eb] transition hover:bg-[#2563eb] hover:text-white"
+            className="shrink-0 rounded-full bg-[#2563eb] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
           >
             All Categories
           </Link>
         </form>
-      </section>
+      </FeatureBanner>
 
       {canPublish ? (
-        <section className="mx-auto max-w-[1360px] px-6 pb-8 sm:px-10">
+        <section>
           <NoticeForm canPin={session.role === "admin"} />
         </section>
       ) : null}
 
       {error ? (
-        <div className="mx-auto max-w-[1360px] px-6 pb-6 sm:px-10">
-          <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
-            Could not load notices: {error}
-          </p>
-        </div>
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+          Could not load notices: {error}
+        </p>
       ) : null}
 
-      {/* Exact Asymmetric Bento Grid matching Wix notices.png */}
-      <section className="mx-auto max-w-[1360px] px-6 pb-16 sm:px-10">
+      {/* Asymmetric Bento Grid over translucent frosted backdrop */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-6 shadow-md backdrop-blur-md sm:p-8">
         {hasLive && featured ? (
           <div className="grid gap-6 lg:grid-cols-3">
             {/* Large Left Featured Card */}
@@ -289,9 +285,9 @@ export default async function NoticesPage({
         )}
       </section>
 
-      {/* Notice Archive Band matching Wix notices.png */}
-      <section className="bg-[#f8fafc] py-16">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10">
+      {/* Notice Archive Band */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-10">
+        <div>
           <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
             Notice Archive
           </h2>

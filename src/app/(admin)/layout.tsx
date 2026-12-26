@@ -20,8 +20,8 @@ export default async function AdminLayout({
 }>) {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f3f4f6] px-6">
-        <div className="w-full max-w-md rounded-2xl border border-[#c3cad0] bg-white p-7 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-transparent px-6">
+        <div className="w-full max-w-md rounded-2xl border border-white/80 bg-white/90 p-7 text-center shadow-lg backdrop-blur-md">
           <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563eb]">
             <Shield className="h-6 w-6" aria-hidden="true" />
           </div>
@@ -50,8 +50,8 @@ export default async function AdminLayout({
   const session = await requireRole(["admin"]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f3f4f6] text-[#102a43]">
-      <header className="border-b border-[#e5e7eb] bg-white text-[#102a43]">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#102a43]">
+      <header className="border-b border-white/70 bg-white/86 text-[#102a43] shadow-sm backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">

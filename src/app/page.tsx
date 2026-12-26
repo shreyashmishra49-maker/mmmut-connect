@@ -12,6 +12,7 @@ const ESSENTIAL_RESOURCES = [
     title: "Student Dashboard",
     href: "/dashboard",
     icon: "/wix/hero-campus.jpg",
+    bg: "/backdrops/campus-main.jpg",
     description:
       "Access your personalized academic overview, attendance records, and real-time grade tracking.",
   },
@@ -19,6 +20,7 @@ const ESSENTIAL_RESOURCES = [
     title: "Digital Library",
     href: "/resources",
     icon: "/wix/res-dashboard.jpg",
+    bg: "/backdrops/bg-library.jpg",
     description:
       "Browse through academic notes, syllabi, journals, and study manuals from campus collections.",
   },
@@ -26,6 +28,7 @@ const ESSENTIAL_RESOURCES = [
     title: "Class Timetable",
     href: "/timetable",
     icon: "/wix/res-library.jpg",
+    bg: "/backdrops/bg-classroom.jpg",
     description:
       "View your daily lecture timings, laboratory sessions, and venue details for the current semester.",
   },
@@ -33,6 +36,7 @@ const ESSENTIAL_RESOURCES = [
     title: "Academic Calendar",
     href: "/calendar",
     icon: "/wix/res-timetable.jpg",
+    bg: "/backdrops/bg-campus-courtyard.jpg",
     description:
       "Stay informed about important university dates, examination schedules, holidays, and campus events.",
   },
@@ -118,7 +122,7 @@ export default async function HomePage() {
     : [];
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#102a43]">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#102a43]">
       <SiteHeader />
 
       <main className="flex-1">
@@ -156,8 +160,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Essential Resources (Exact 4 flat gray centered cards) */}
-        <section className="mx-auto max-w-[1360px] px-6 py-24 sm:px-10">
+        {/* Essential Resources (4 cards with photographic campus/feature backdrops) */}
+        <section className="mx-auto max-w-[1360px] px-6 py-20 sm:px-10">
           <h2 className="text-center text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
             Essential Resources
           </h2>
@@ -166,33 +170,48 @@ export default async function HomePage() {
             {ESSENTIAL_RESOURCES.map((item) => (
               <article
                 key={item.title}
-                className="flex flex-col items-center bg-[#f3f4f6] px-7 py-10 text-center"
+                className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-white/80 bg-white/88 px-7 py-10 text-center shadow-md backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
+                {/* Subtle photographic category backdrop */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={item.icon}
-                  alt={item.title}
-                  className="h-16 w-16 rounded-lg object-cover mix-blend-multiply"
+                  src={item.bg}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-18 transition duration-500 group-hover:scale-105 group-hover:opacity-26"
                 />
-                <h3 className="mt-6 text-lg font-bold text-[#102a43]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4b5563]">
-                  {item.description}
-                </p>
-                <Link
-                  href={item.href}
-                  className="mt-6 text-sm font-medium text-[#2563eb] underline underline-offset-4 transition hover:text-[#1d4ed8]"
-                >
-                  Open
-                </Link>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/78 via-white/84 to-white/92"
+                />
+                <div className="relative z-10 flex flex-1 flex-col items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.icon}
+                    alt={item.title}
+                    className="h-16 w-16 rounded-xl object-cover shadow-sm ring-2 ring-white"
+                  />
+                  <h3 className="mt-6 text-lg font-bold text-[#102a43]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4b5563]">
+                    {item.description}
+                  </p>
+                  <Link
+                    href={item.href}
+                    className="mt-6 inline-flex rounded-full bg-[#2563eb] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#1d4ed8]"
+                  >
+                    Open
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* Latest Notices (Exact hairline-divided 01–04 editorial list) */}
-        <section className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10">
+        {/* Latest Notices (Frosted panel over campus backdrop) */}
+        <section className="mx-auto max-w-[1360px] px-6 py-8 sm:px-10">
+          <div className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-12">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
               Latest Notices
@@ -205,13 +224,13 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 border-t border-[#4b5563]/60">
+          <div className="mt-10 border-t border-[#4b5563]/40">
             {liveNotices.length > 0
               ? liveNotices.map((notice, idx) => (
                   <Link
                     key={notice.id}
                     href="/notices"
-                    className="group grid gap-4 border-b border-[#4b5563]/60 py-8 transition hover:bg-[#f3f4f6]/50 sm:grid-cols-[120px_1fr] sm:px-2"
+                    className="group grid gap-4 border-b border-[#4b5563]/30 py-8 transition hover:bg-[#eef4ff]/60 sm:grid-cols-[120px_1fr] sm:px-3"
                   >
                     <span className="text-2xl font-bold text-[#2563eb]">
                       {String(idx + 1).padStart(2, "0")}
@@ -230,7 +249,7 @@ export default async function HomePage() {
                   <Link
                     key={slot.num}
                     href={slot.href}
-                    className="group grid gap-4 border-b border-[#4b5563]/60 py-8 transition hover:bg-[#f3f4f6]/50 sm:grid-cols-[120px_1fr] sm:px-2"
+                    className="group grid gap-4 border-b border-[#4b5563]/30 py-8 transition hover:bg-[#eef4ff]/60 sm:grid-cols-[120px_1fr] sm:px-3"
                   >
                     <span className="text-2xl font-bold text-[#2563eb]">
                       {slot.num}
@@ -246,10 +265,12 @@ export default async function HomePage() {
                   </Link>
                 ))}
           </div>
+          </div>
         </section>
 
-        {/* Upcoming Events (Exact visual cards with photos) */}
-        <section className="mx-auto max-w-[1360px] px-6 py-20 sm:px-10">
+        {/* Upcoming Events (Visual cards in frosted panel) */}
+        <section className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10">
+          <div className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-12">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
               Upcoming Events
@@ -322,6 +343,7 @@ export default async function HomePage() {
                     </div>
                   </article>
                 ))}
+          </div>
           </div>
         </section>
       </main>

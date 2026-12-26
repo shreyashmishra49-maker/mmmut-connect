@@ -7,7 +7,7 @@ export async function SiteHeader() {
   const session = await getCurrentSession();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e5e7eb] bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-white/60 bg-white/82 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 sm:px-10">
         <Link href="/" className="flex items-center gap-2">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#eef4ff] text-[#2563eb]">

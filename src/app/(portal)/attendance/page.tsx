@@ -8,6 +8,7 @@ import { AttendanceSessionForm } from "@/features/attendance/components/attendan
 import { AttendanceRecordForm } from "@/features/attendance/components/attendance-record-form";
 import { PersonalAttendanceTracker } from "@/features/attendance/components/personal-attendance-tracker";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Attendance Tracker",
@@ -36,25 +37,23 @@ export default async function AttendancePage() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-6 py-12 sm:px-10">
-      <header className="text-center">
-        <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
-          <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Attendance Tracker
-        </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4b5563]">
-          Private daily P / A / C self-tracker with relative class attendance
-          comparison — completely separate from official college records.
-        </p>
-      </header>
+    <div className="mx-auto max-w-6xl space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/backdrops/bg-classroom.jpg"
+        imageAlt="Modern Engineering Lecture Hall"
+        eyebrow="Attendance"
+        icon={<ClipboardCheck className="h-5 w-5" aria-hidden="true" />}
+        title="Attendance Tracker"
+        description="Private daily P / A / C self-tracker with relative class attendance comparison — completely separate from official college records."
+      />
 
       {/* Personal Unofficial Daily P/A/C Marker + Relative Class Attendance */}
-      <PersonalAttendanceTracker />
+      <div className="rounded-[24px] border border-white/80 bg-white/88 p-5 shadow-md backdrop-blur-md sm:p-8">
+        <PersonalAttendanceTracker />
+      </div>
 
       {/* Official Faculty/Admin Supabase Attendance Section */}
-      <section className="space-y-6 border-t border-[#e5e7eb] pt-10">
+      <section className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
         <div>
           <h2 className="text-xl font-bold text-[#102a43]">
             Official Faculty / Admin Attendance (Supabase)

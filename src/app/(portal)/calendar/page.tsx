@@ -6,6 +6,7 @@ import { deleteCalendarEventAction } from "@/features/calendar/actions";
 import { CalendarEventForm } from "@/features/calendar/components/calendar-event-form";
 import { UpCalendarView } from "@/features/calendar/components/up-calendar-view";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Academic Calendar",
@@ -22,25 +23,23 @@ export default async function CalendarPage() {
     : { items: [], error: undefined };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-6 py-12 sm:px-10">
-      <header className="text-center">
-        <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
-          <CalendarDays className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-          Academic Calendar
-        </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4b5563]">
-          Month-by-month Uttar Pradesh 2027 holiday calendar alongside your
-          personalized campus and personal event schedule.
-        </p>
-      </header>
+    <div className="mx-auto max-w-5xl space-y-10 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/wix/res-calendar.jpg"
+        imageAlt="Academic Calendar and Planning"
+        eyebrow="Schedule"
+        icon={<CalendarDays className="h-5 w-5" aria-hidden="true" />}
+        title="Academic Calendar"
+        description="Month-by-month Uttar Pradesh 2027 holiday calendar alongside your personalized campus and personal event schedule."
+      />
 
       {/* Official Month-by-Month 2027 UP Calendar from attached PDF */}
-      <UpCalendarView />
+      <div className="rounded-[24px] border border-white/80 bg-white/88 p-5 shadow-md backdrop-blur-md sm:p-8">
+        <UpCalendarView />
+      </div>
 
       {/* Personal & Campus Events (Supabase-backed) */}
-      <section className="space-y-5 border-t border-[#e5e7eb] pt-10">
+      <section className="space-y-5 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
         <div>
           <h2 className="text-2xl font-bold text-[#102a43]">
             Personal &amp; Campus Events

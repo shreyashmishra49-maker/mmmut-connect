@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Trash2 } from "lucide-react";
+import { BookOpen, Download, Trash2 } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth/session";
 import { listResources } from "@/features/resources/queries";
 import { deleteResourceAction } from "@/features/resources/actions";
@@ -9,6 +9,7 @@ import {
 } from "@/features/resources/schemas";
 import { ResourceUploadForm } from "@/features/resources/components/resource-upload-form";
 import { OpenLibraryBrowser } from "@/features/resources/components/open-library-browser";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Digital Library",
@@ -56,66 +57,63 @@ export default async function ResourcesPage({
     : rawItems;
 
   return (
-    <div className="bg-white">
-      {/* Exact Centered Hero & Full-Width Stacked Search matching Wix digital-library.png */}
-      <section className="bg-[#f8fafc] px-6 py-16 text-center sm:py-20">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
-            Find Your Resources
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b5563] sm:text-base">
-            Search our extensive digital library of academic journals, research
-            papers, and technical books. Explore knowledge tailored for MMMUT
-            Gorakhpur students and faculty.
-          </p>
-
-          <form action="/resources" method="get" className="mt-8 space-y-3">
-            {type ? <input type="hidden" name="type" value={type} /> : null}
+    <div className="mx-auto max-w-[1360px] space-y-12 px-6 py-10 sm:px-10">
+      {/* Library Interior Hero Backdrop Banner */}
+      <FeatureBanner
+        imageSrc="/backdrops/bg-library.jpg"
+        imageAlt="University Central Library Interior"
+        eyebrow="Digital Library"
+        icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
+        title="Find Your Resources"
+        description="Search our extensive digital library of open-access engineering textbooks, academic notes, manuals, and study materials."
+      >
+        <form action="/resources" method="get" className="mx-auto max-w-2xl space-y-3">
+          {type ? <input type="hidden" name="type" value={type} /> : null}
+          <div className="flex flex-col gap-2.5 sm:flex-row">
             <input
               name="q"
               defaultValue={q ?? ""}
               placeholder="Search by title, author, or subject..."
-              className="w-full border-b border-[#c3cad0] bg-transparent px-3 py-3 text-sm text-[#102a43] placeholder:text-[#9ca3af] focus:border-[#2563eb] focus:outline-none"
+              className="flex-1 rounded-full border border-white/40 bg-white/95 px-5 py-3 text-sm text-[#102a43] placeholder:text-[#647585] shadow-md focus:border-[#2563eb] focus:outline-none"
             />
             <button
               type="submit"
-              className="w-full rounded-[4px] bg-[#2563eb] py-3 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+              className="rounded-full bg-[#2563eb] px-8 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#1d4ed8]"
             >
               Search
             </button>
-          </form>
+          </div>
+        </form>
 
-          {/* Exact centered row of outlined blue pill buttons */}
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+          <Link
+            href={q ? `/resources?q=${encodeURIComponent(q)}` : "/resources"}
+            className={`rounded-full border px-5 py-2 text-xs font-semibold backdrop-blur-sm transition ${
+              !type
+                ? "border-[#2563eb] bg-[#2563eb] text-white"
+                : "border-white/50 bg-white/15 text-white hover:bg-white/25"
+            }`}
+          >
+            All Resources
+          </Link>
+          {RESOURCE_TYPES.slice(0, 4).map((rt) => (
             <Link
-              href={q ? `/resources?q=${encodeURIComponent(q)}` : "/resources"}
-              className={`rounded-full border px-5 py-2 text-xs font-medium transition ${
-                !type
+              key={rt}
+              href={`/resources?type=${rt}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
+              className={`rounded-full border px-5 py-2 text-xs font-semibold backdrop-blur-sm transition ${
+                type === rt
                   ? "border-[#2563eb] bg-[#2563eb] text-white"
-                  : "border-[#2563eb]/60 bg-white text-[#2563eb] hover:bg-[#eef4ff]"
+                  : "border-white/50 bg-white/15 text-white hover:bg-white/25"
               }`}
             >
-              All Resources
+              {RESOURCE_TYPE_LABELS[rt]}
             </Link>
-            {RESOURCE_TYPES.slice(0, 4).map((rt) => (
-              <Link
-                key={rt}
-                href={`/resources?type=${rt}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-                className={`rounded-full border px-5 py-2 text-xs font-medium transition ${
-                  type === rt
-                    ? "border-[#2563eb] bg-[#2563eb] text-white"
-                    : "border-[#2563eb]/60 bg-white text-[#2563eb] hover:bg-[#eef4ff]"
-                }`}
-              >
-                {RESOURCE_TYPE_LABELS[rt]}
-              </Link>
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
+      </FeatureBanner>
 
-      {/* Exact Featured Resources 2×3 Photo Grid matching Wix digital-library.png */}
-      <section className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10">
+      {/* Featured Resources 2×3 Photo Grid */}
+      <section className="rounded-[24px] border border-white/80 bg-white/86 p-8 shadow-md backdrop-blur-md sm:p-10">
         <h2 className="text-center text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
           Featured Resources
         </h2>
@@ -125,7 +123,7 @@ export default async function ResourcesPage({
             <Link
               key={res.title}
               href={`/resources?type=${res.type}`}
-              className="group relative overflow-hidden bg-[#f3f4f6]"
+              className="group relative overflow-hidden rounded-2xl bg-[#f3f4f6] shadow-sm"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -133,7 +131,7 @@ export default async function ResourcesPage({
                 alt={res.title}
                 className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102a43]/80 via-[#102a43]/30 to-transparent p-5 opacity-0 transition group-hover:opacity-100">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102a43]/88 via-[#102a43]/42 to-transparent p-5">
                 <p className="text-base font-bold text-white">{res.title}</p>
                 <p className="text-xs text-[#dbeafe]">{res.sub}</p>
               </div>
@@ -143,12 +141,12 @@ export default async function ResourcesPage({
       </section>
 
       {/* Free Branch / Year / Semester Open-Access Textbooks & PDFs */}
-      <section className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10">
+      <section className="rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-10">
         <OpenLibraryBrowser />
       </section>
 
       {/* Functional Upload & Private Signed-URL Downloads Section */}
-      <section className="mx-auto max-w-[1360px] space-y-6 px-6 pb-20 sm:px-10">
+      <section className="space-y-6 pb-8">
         {canUpload ? <ResourceUploadForm subjects={subjects} /> : null}
 
         {error ? (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CampusBackdrop } from "@/components/layout/campus-backdrop";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-white text-[#102a43]">
+      <body className="relative min-h-screen bg-[#f4f7fb] text-[#102a43]">
+        <CampusBackdrop />
         {children}
       </body>
     </html>

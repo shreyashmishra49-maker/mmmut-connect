@@ -4,6 +4,7 @@ import { getCurrentSession } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/env";
 import { ProfileForm } from "@/features/auth/components/profile-form";
 import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+import { FeatureBanner } from "@/components/layout/feature-banner";
 
 export const metadata = {
   title: "Profile",
@@ -16,18 +17,17 @@ export default async function ProfilePage() {
   const session = await getCurrentSession();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
-          <User className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">Profile</h1>
-          <p className="text-xs text-slate-500">
-            Account details and authoritative role status.
-          </p>
-        </div>
-      </header>
+    <div className="mx-auto max-w-4xl space-y-8 px-6 py-10 sm:px-10">
+      <FeatureBanner
+        imageSrc="/backdrops/campus-main.jpg"
+        imageAlt="University Campus Profile"
+        eyebrow="Account"
+        icon={<User className="h-5 w-5" aria-hidden="true" />}
+        title="Profile"
+        description="Account details, verification status, and authoritative campus role."
+      />
+
+      <div className="space-y-6 rounded-[24px] border border-white/80 bg-white/88 p-6 shadow-md backdrop-blur-md sm:p-8">
 
       {!supabaseReady ? (
         <SupabaseSetupBanner moduleName="Profile" />
@@ -72,6 +72,7 @@ export default async function ProfilePage() {
           />
         </>
       )}
+      </div>
     </div>
   );
 }
