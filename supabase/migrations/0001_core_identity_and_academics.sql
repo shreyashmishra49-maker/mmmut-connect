@@ -146,6 +146,7 @@ create index if not exists idx_audit_logs_created_at on public.audit_logs(create
 create or replace function public.handle_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -160,7 +161,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select role from public.profiles where id = auth.uid();
+  select role from public.profiles where id = (select auth.uid());
 $$;
 
 create or replace function public.is_admin()
@@ -172,7 +173,7 @@ set search_path = ''
 as $$
   select exists (
     select 1 from public.profiles
-    where id = auth.uid() and role = 'admin'
+    where id = (select auth.uid()) and role = 'admin'
   );
 $$;
 
@@ -205,7 +206,9 @@ security definer
 set search_path = ''
 as $$
 begin
-  if auth.role() = 'service_role' or public.is_admin() then
+  if current_user = 'postgres'
+     or coalesce((select auth.jwt() ->> 'role'), '') = 'service_role'
+     or public.is_admin() then
     return new;
   end if;
 
@@ -228,6 +231,14 @@ begin
   return new;
 end;
 $$;
+
+-- Restrict EXECUTE on privileged helper functions
+revoke all on function public.handle_new_auth_user() from public, anon, authenticated;
+revoke all on function public.prevent_self_role_escalation() from public, anon, authenticated;
+revoke all on function public.current_user_role() from public, anon;
+grant execute on function public.current_user_role() to authenticated;
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
