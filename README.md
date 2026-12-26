@@ -43,15 +43,21 @@ mmmut-connect/
     ├── app/
     │   ├── layout.tsx
     │   ├── globals.css
-    │   ├── page.tsx             # Landing page & Phase 0 status
-    │   ├── (public)/login/      # Authentication shell
+    │   ├── page.tsx             # Landing page & setup status
+    │   ├── (public)/            # Login & student self-registration routes
     │   ├── (portal)/            # Role-aware portal shell & dashboard
-    │   └── api/health/route.ts  # Non-sensitive health check endpoint
+    │   ├── (admin)/admin/       # Server-side admin-gated console skeleton
+    │   └── api/
+    │       ├── health/route.ts         # Non-sensitive health check endpoint
+    │       └── auth/callback/route.ts  # Supabase Auth PKCE callback
     ├── components/
     │   └── layout/              # Shared layout primitives
-    ├── features/                # Domain-isolated modules (auth, resources, attendance, etc.)
+    ├── features/
+    │   └── auth/                # Zod schemas, Server Actions, login/register UI
     ├── lib/
-    │   ├── auth/roles.ts        # Authoritative role definitions
+    │   ├── auth/
+    │   │   ├── roles.ts         # Authoritative role definitions
+    │   │   └── session.ts       # Server-side session & role guards
     │   ├── constants/modules.ts # Module registry metadata
     │   ├── supabase/
     │   │   ├── client.ts        # Browser client (anon key only)
@@ -61,7 +67,7 @@ mmmut-connect/
     │   ├── env.ts               # Zod-validated public vs. server-only env helpers
     │   └── utils.ts             # Class name helpers
     └── types/
-        └── database.ts          # Placeholder ready for Supabase CLI codegen
+        └── database.ts          # Strict types matching migration 0001
 ```
 
 ## Planned Modules
@@ -120,9 +126,22 @@ npm.cmd run build
 
 Health check: `GET /api/health` returns `{ status, service, supabaseConfigured, timestamp }` without exposing any secrets.
 
-## Generating Supabase Types (Phase 1+)
+## Supabase Setup & Generating Types (Phase 1+)
 
-Once your Supabase schema is deployed:
+1. Create a Supabase project and configure `.env.local` from `.env.example`.
+2. In Supabase Auth settings, add redirect URLs:
+   - `http://localhost:3000/api/auth/callback`
+   - `https://<your-vercel-domain>/api/auth/callback`
+3. Apply `supabase/migrations/0001_core_identity_and_academics.sql` via the Supabase SQL Editor or CLI.
+4. Self-registration strictly creates unverified `student` profiles. To promote your first administrator safely (never commit real emails to Git), run in the Supabase SQL Editor after signing up:
+
+```sql
+update public.profiles
+set role = 'admin', is_verified = true
+where email = '<your-admin-email>';
+```
+
+5. After schema updates, regenerate strict TypeScript types:
 
 ```bash
 npx supabase gen types typescript --project-id <your-project-id> > src/types/database.ts

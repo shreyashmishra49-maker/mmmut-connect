@@ -1,6 +1,6 @@
 /**
- * Placeholder Database type definitions.
- * Replace this file by generating types from your live Supabase schema:
+ * Database type definitions aligned with supabase/migrations/0001_core_identity_and_academics.sql.
+ * After deploying migrations to Supabase, you can regenerate this file with:
  *   npx supabase gen types typescript --project-id <project-id> > src/types/database.ts
  */
 export type Json =
@@ -13,10 +13,312 @@ export type Json =
 
 export type Database = {
   public: {
-    Tables: Record<string, never>;
+    Tables: {
+      branches: {
+        Row: {
+          id: string;
+          code: string;
+          name: string;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          name: string;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name?: string;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academic_terms: {
+        Row: {
+          id: string;
+          name: string;
+          starts_on: string | null;
+          ends_on: string | null;
+          is_current: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          starts_on?: string | null;
+          ends_on?: string | null;
+          is_current?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          starts_on?: string | null;
+          ends_on?: string | null;
+          is_current?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      sections: {
+        Row: {
+          id: string;
+          branch_id: string;
+          academic_term_id: string;
+          name: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          branch_id: string;
+          academic_term_id: string;
+          name: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          branch_id?: string;
+          academic_term_id?: string;
+          name?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sections_branch_id_fkey";
+            columns: ["branch_id"];
+            isOneToOne: false;
+            referencedRelation: "branches";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sections_academic_term_id_fkey";
+            columns: ["academic_term_id"];
+            isOneToOne: false;
+            referencedRelation: "academic_terms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      subjects: {
+        Row: {
+          id: string;
+          code: string;
+          name: string;
+          branch_id: string | null;
+          semester_number: number | null;
+          credits: number | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          name: string;
+          branch_id?: string | null;
+          semester_number?: number | null;
+          credits?: number | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name?: string;
+          branch_id?: string | null;
+          semester_number?: number | null;
+          credits?: number | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "subjects_branch_id_fkey";
+            columns: ["branch_id"];
+            isOneToOne: false;
+            referencedRelation: "branches";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          id: string;
+          email: string;
+          full_name: string;
+          role: Database["public"]["Enums"]["app_role"];
+          roll_number: string | null;
+          employee_id: string | null;
+          branch_id: string | null;
+          section_id: string | null;
+          phone: string | null;
+          is_verified: boolean;
+          avatar_path: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          email: string;
+          full_name?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          roll_number?: string | null;
+          employee_id?: string | null;
+          branch_id?: string | null;
+          section_id?: string | null;
+          phone?: string | null;
+          is_verified?: boolean;
+          avatar_path?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          email?: string;
+          full_name?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          roll_number?: string | null;
+          employee_id?: string | null;
+          branch_id?: string | null;
+          section_id?: string | null;
+          phone?: string | null;
+          is_verified?: boolean;
+          avatar_path?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "profiles_branch_id_fkey";
+            columns: ["branch_id"];
+            isOneToOne: false;
+            referencedRelation: "branches";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "profiles_section_id_fkey";
+            columns: ["section_id"];
+            isOneToOne: false;
+            referencedRelation: "sections";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      faculty_assignments: {
+        Row: {
+          id: string;
+          faculty_id: string;
+          subject_id: string;
+          section_id: string;
+          academic_term_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          faculty_id: string;
+          subject_id: string;
+          section_id: string;
+          academic_term_id: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          faculty_id?: string;
+          subject_id?: string;
+          section_id?: string;
+          academic_term_id?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      student_enrollments: {
+        Row: {
+          id: string;
+          student_id: string;
+          section_id: string;
+          academic_term_id: string;
+          status: "active" | "promoted" | "completed" | "withdrawn";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          section_id: string;
+          academic_term_id: string;
+          status?: "active" | "promoted" | "completed" | "withdrawn";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          student_id?: string;
+          section_id?: string;
+          academic_term_id?: string;
+          status?: "active" | "promoted" | "completed" | "withdrawn";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      audit_logs: {
+        Row: {
+          id: string;
+          actor_id: string | null;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          metadata: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          actor_id?: string | null;
+          action: string;
+          entity_type: string;
+          entity_id?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          actor_id?: string | null;
+          action?: string;
+          entity_type?: string;
+          entity_id?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+    };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
-    Enums: Record<string, never>;
+    Functions: {
+      current_user_role: {
+        Args: Record<string, never>;
+        Returns: Database["public"]["Enums"]["app_role"];
+      };
+      is_admin: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+    };
+    Enums: {
+      app_role: "student" | "faculty" | "admin";
+    };
     CompositeTypes: Record<string, never>;
   };
 };

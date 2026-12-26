@@ -1,28 +1,58 @@
+import Link from "next/link";
+import { Shield } from "lucide-react";
 import { CAMPUS_MODULES } from "@/lib/constants/modules";
 import { ROLE_LABELS } from "@/lib/auth/roles";
+import { getCurrentSession } from "@/lib/auth/session";
+import { isSupabaseConfigured } from "@/lib/env";
 import { ModuleIcon } from "@/components/layout/module-icon";
 
 export const metadata = {
   title: "Dashboard",
 };
 
-export default function DashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const supabaseReady = isSupabaseConfigured();
+  const session = await getCurrentSession();
+
+  const visibleModules = session
+    ? CAMPUS_MODULES.filter((mod) => mod.roles.includes(session.role))
+    : CAMPUS_MODULES;
+
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <h1 className="text-lg font-semibold text-slate-900">
-          Portal Workspace (Phase 0 Shell)
-        </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Authentication, PostgreSQL schema migrations, Row Level Security
-          policies, and role-specific dashboards (Student, Faculty,
-          Administrator) will be wired in Phase 1 before connecting individual
-          modules.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-lg font-semibold text-slate-900">
+              {session
+                ? `Welcome${session.profile?.full_name ? `, ${session.profile.full_name}` : ""}`
+                : "Portal Workspace (Phase 1 Foundation)"}
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-600">
+              {session
+                ? `Active role: ${ROLE_LABELS[session.role]}. Modules below reflect your role permissions.`
+                : supabaseReady
+                  ? "Sign in to view your role-specific dashboard and protected modules."
+                  : "Auth routes, SQL migration (0001_core_identity_and_academics.sql), RLS policies, and role guards are ready. Connect Supabase in .env.local to activate live sessions."}
+            </p>
+          </div>
+
+          {session?.role === "admin" ? (
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800"
+            >
+              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+              Open Admin Console
+            </Link>
+          ) : null}
+        </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        {CAMPUS_MODULES.map((mod) => (
+        {visibleModules.map((mod) => (
           <article
             key={mod.id}
             id={mod.id}
