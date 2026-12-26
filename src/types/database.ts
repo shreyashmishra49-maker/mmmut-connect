@@ -304,6 +304,174 @@ export type Database = {
         };
         Relationships: [];
       };
+      notices: {
+        Row: {
+          id: string;
+          title: string;
+          body: string;
+          category: "general" | "academic" | "exam" | "event" | "urgent";
+          branch_id: string | null;
+          is_pinned: boolean;
+          published_at: string;
+          expires_at: string | null;
+          attachment_path: string | null;
+          author_id: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          body: string;
+          category?: "general" | "academic" | "exam" | "event" | "urgent";
+          branch_id?: string | null;
+          is_pinned?: boolean;
+          published_at?: string;
+          expires_at?: string | null;
+          attachment_path?: string | null;
+          author_id: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          body?: string;
+          category?: "general" | "academic" | "exam" | "event" | "urgent";
+          branch_id?: string | null;
+          is_pinned?: boolean;
+          published_at?: string;
+          expires_at?: string | null;
+          attachment_path?: string | null;
+          author_id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      holidays: {
+        Row: {
+          id: string;
+          title: string;
+          holiday_date: string;
+          end_date: string | null;
+          category: "national" | "university" | "festival" | "academic_break";
+          description: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          holiday_date: string;
+          end_date?: string | null;
+          category?: "national" | "university" | "festival" | "academic_break";
+          description?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          holiday_date?: string;
+          end_date?: string | null;
+          category?: "national" | "university" | "festival" | "academic_break";
+          description?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      timetable_slots: {
+        Row: {
+          id: string;
+          section_id: string;
+          subject_id: string;
+          faculty_id: string | null;
+          day_of_week: number;
+          start_time: string;
+          end_time: string;
+          room: string | null;
+          slot_type: "lecture" | "lab" | "tutorial" | "other";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          section_id: string;
+          subject_id: string;
+          faculty_id?: string | null;
+          day_of_week: number;
+          start_time: string;
+          end_time: string;
+          room?: string | null;
+          slot_type?: "lecture" | "lab" | "tutorial" | "other";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          section_id?: string;
+          subject_id?: string;
+          faculty_id?: string | null;
+          day_of_week?: number;
+          start_time?: string;
+          end_time?: string;
+          room?: string | null;
+          slot_type?: "lecture" | "lab" | "tutorial" | "other";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      calendar_events: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          event_date: string;
+          end_date: string | null;
+          start_time: string | null;
+          end_time: string | null;
+          scope: "campus" | "branch" | "personal";
+          branch_id: string | null;
+          owner_id: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          event_date: string;
+          end_date?: string | null;
+          start_time?: string | null;
+          end_time?: string | null;
+          scope?: "campus" | "branch" | "personal";
+          branch_id?: string | null;
+          owner_id: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          event_date?: string;
+          end_date?: string | null;
+          start_time?: string | null;
+          end_time?: string | null;
+          scope?: "campus" | "branch" | "personal";
+          branch_id?: string | null;
+          owner_id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {

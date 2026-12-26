@@ -70,8 +70,14 @@ export default async function DashboardPage() {
                   <p className="text-xs text-slate-500">Scheduled: {mod.phase}</p>
                 </div>
               </div>
-              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700">
-                Planned
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                  mod.status === "ready"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-amber-50 text-amber-700"
+                }`}
+              >
+                {mod.status === "ready" ? "Ready" : "Planned"}
               </span>
             </div>
 
@@ -79,15 +85,25 @@ export default async function DashboardPage() {
               {mod.description}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {mod.roles.map((role) => (
-                <span
-                  key={role}
-                  className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {mod.roles.map((role) => (
+                  <span
+                    key={role}
+                    className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                  >
+                    {ROLE_LABELS[role]}
+                  </span>
+                ))}
+              </div>
+              {mod.status === "ready" ? (
+                <Link
+                  href={mod.href}
+                  className="text-xs font-medium text-slate-900 underline underline-offset-4 hover:text-slate-700"
                 >
-                  {ROLE_LABELS[role]}
-                </span>
-              ))}
+                  Open
+                </Link>
+              ) : null}
             </div>
           </article>
         ))}
