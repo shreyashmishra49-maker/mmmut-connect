@@ -610,6 +610,132 @@ export type Database = {
         };
         Relationships: [];
       };
+      student_id_cards: {
+        Row: {
+          id: string;
+          user_id: string;
+          card_number: string;
+          valid_from: string;
+          valid_until: string | null;
+          status: "active" | "revoked" | "expired";
+          verification_token_hash: string;
+          photo_path: string | null;
+          issued_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          card_number: string;
+          valid_from?: string;
+          valid_until?: string | null;
+          status?: "active" | "revoked" | "expired";
+          verification_token_hash: string;
+          photo_path?: string | null;
+          issued_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          card_number?: string;
+          valid_from?: string;
+          valid_until?: string | null;
+          status?: "active" | "revoked" | "expired";
+          verification_token_hash?: string;
+          photo_path?: string | null;
+          issued_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      fee_invoices: {
+        Row: {
+          id: string;
+          student_id: string;
+          academic_term_id: string | null;
+          title: string;
+          amount_paise: number;
+          currency: string;
+          due_date: string | null;
+          status: "pending" | "partial" | "paid" | "waived" | "overdue";
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          academic_term_id?: string | null;
+          title: string;
+          amount_paise: number;
+          currency?: string;
+          due_date?: string | null;
+          status?: "pending" | "partial" | "paid" | "waived" | "overdue";
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          student_id?: string;
+          academic_term_id?: string | null;
+          title?: string;
+          amount_paise?: number;
+          currency?: string;
+          due_date?: string | null;
+          status?: "pending" | "partial" | "paid" | "waived" | "overdue";
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      fee_payments: {
+        Row: {
+          id: string;
+          invoice_id: string;
+          student_id: string;
+          amount_paise: number;
+          payment_reference: string | null;
+          payment_method: string | null;
+          paid_at: string;
+          receipt_path: string | null;
+          recorded_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          invoice_id: string;
+          student_id: string;
+          amount_paise: number;
+          payment_reference?: string | null;
+          payment_method?: string | null;
+          paid_at?: string;
+          receipt_path?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          invoice_id?: string;
+          student_id?: string;
+          amount_paise?: number;
+          payment_reference?: string | null;
+          payment_method?: string | null;
+          paid_at?: string;
+          receipt_path?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
