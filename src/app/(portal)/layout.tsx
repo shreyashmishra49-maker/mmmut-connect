@@ -47,6 +47,12 @@ export default async function PortalLayout({
           >
             Overview
           </Link>
+          <Link
+            href="/profile"
+            className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+          >
+            Profile
+          </Link>
 
           {session?.role === "admin" ? (
             <Link

@@ -151,3 +151,20 @@ where email = '<your-admin-email>';
 ```bash
 npx supabase gen types typescript --project-id <your-project-id> > src/types/database.ts
 ```
+
+## Production Deployment Checklist (GitHub + Supabase + Vercel)
+
+1. **GitHub:** Open Pull Requests from your feature branches into `main`, verify the `.github/workflows/ci.yml` workflow (`typecheck`, `lint`, `build`) passes, and enable branch protection on `main`.
+2. **Supabase:**
+   - Apply migrations `0001` through `0005` in order.
+   - Verify RLS is enabled on all tables and confirm storage bucket visibility (`academic-resources`, `id-photos`, `fee-receipts` private; `club-media` public).
+   - Add your Vercel production and preview callback URLs (`https://<domain>/api/auth/callback`) in Supabase Auth settings.
+3. **Vercel:**
+   - Import the GitHub repository (framework auto-detected as Next.js).
+   - Set environment variables for **Production** and **Preview**:
+     - `NEXT_PUBLIC_APP_URL`
+     - `NEXT_PUBLIC_SUPABASE_URL`
+     - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+     - `SUPABASE_SERVICE_ROLE_KEY` (Server-only; required for `/api/id-verify`)
+   - Verify `GET /api/health` returns `200` with `"supabaseConfigured": true`.
+   - Confirm security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are present on responses.

@@ -116,3 +116,48 @@ export async function signOutAction(): Promise<void> {
   revalidatePath("/", "layout");
   redirect("/login");
 }
+
+export async function updateOwnProfileAction(
+  _prevState: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  if (!isSupabaseConfigured()) {
+    return { status: "error", message: "Supabase is not configured yet." };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { status: "error", message: "Please sign in to update your profile." };
+  }
+
+  const fullName = String(formData.get("fullName") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim();
+
+  if (fullName.length < 2 || fullName.length > 120) {
+    return {
+      status: "error",
+      message: "Full name must be between 2 and 120 characters.",
+    };
+  }
+
+  // Only non-privileged columns; PostgreSQL trigger also blocks role/verification changes.
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      full_name: fullName,
+      phone: phone || null,
+    })
+    .eq("id", user.id);
+
+  if (error) {
+    return { status: "error", message: "Failed to update profile." };
+  }
+
+  revalidatePath("/profile");
+  revalidatePath("/dashboard");
+  return { status: "success", message: "Profile updated." };
+}

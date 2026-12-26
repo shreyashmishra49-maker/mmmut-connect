@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 export const metadata = {
   title: "Admin Console",
 };
@@ -5,27 +8,27 @@ export const metadata = {
 const ADMIN_SECTIONS = [
   {
     title: "Users & Roles",
+    href: "/admin/users",
     description:
-      "Verify student profiles, assign Faculty/Administrator roles, and manage roll numbers or employee IDs.",
-    phase: "Phase 6",
+      "Verify student profiles and assign Student, Faculty, or Administrator roles with audit logging.",
   },
   {
     title: "Academic Structure",
+    href: "/admin/academics",
     description:
-      "Manage branches, academic terms, sections, subjects, and faculty assignments.",
-    phase: "Phase 2 / Phase 6",
-  },
-  {
-    title: "Content & Campus Ops",
-    description:
-      "Publish official notices, holidays, branch timetables, clubs, and exam schedules.",
-    phase: "Phase 2–5",
+      "Manage branches, academic terms, sections, and subjects powering timetables, attendance, and exams.",
   },
   {
     title: "Audit Logs",
+    href: "/admin/audit",
     description:
-      "Review immutable logs for role changes, fee updates, attendance overrides, and result publishing.",
-    phase: "Phase 6",
+      "Inspect immutable records of role updates and academic configuration changes.",
+  },
+  {
+    title: "Campus Modules",
+    href: "/dashboard",
+    description:
+      "Manage notices, holidays, ID cards, fee ledgers, clubs, and exam result publishing from the portal.",
   },
 ] as const;
 
@@ -37,32 +40,34 @@ export default function AdminOverviewPage() {
           Administrator Overview
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
-          Access to this route is gated server-side by{" "}
+          Access to every route in this console is gated server-side by{" "}
           <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">
             requireRole([&quot;admin&quot;])
           </code>{" "}
-          and backed by PostgreSQL Row Level Security policies.
+          and enforced in PostgreSQL via Row Level Security.
         </p>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
         {ADMIN_SECTIONS.map((item) => (
-          <article
+          <Link
             key={item.title}
-            className="rounded-xl border border-slate-200 bg-white p-5"
+            href={item.href}
+            className="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-300 hover:shadow-sm"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-900">
                 {item.title}
               </h2>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                {item.phase}
-              </span>
+              <ArrowRight
+                className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-slate-900"
+                aria-hidden="true"
+              />
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {item.description}
             </p>
-          </article>
+          </Link>
         ))}
       </section>
     </div>
