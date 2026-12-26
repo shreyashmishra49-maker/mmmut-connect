@@ -37,7 +37,7 @@ export default async function AttendancePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>

@@ -126,7 +126,7 @@ export function AttendanceRecordForm({
       <button
         type="submit"
         disabled={disabled}
-        className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:bg-slate-300"
+        className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:bg-slate-300"
       >
         {pending ? "Saving..." : "Save record"}
       </button>

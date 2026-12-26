@@ -21,7 +21,8 @@
 }
 
 :root {
-  --background: #f3f4f6;
+  color-scheme: light;
+  --background: #ffffff;
   --foreground: #102a43;
 }
 

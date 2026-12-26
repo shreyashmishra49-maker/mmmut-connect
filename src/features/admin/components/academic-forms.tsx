@@ -57,7 +57,7 @@ export function BranchForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:bg-slate-400"
+        className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:bg-slate-400"
       >
         {pending ? "Saving..." : "Add branch"}
       </button>
@@ -105,7 +105,7 @@ export function TermForm() {
       <button
         type="submit"
         disabled={pending}
-        className="block rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:bg-slate-400"
+        className="block rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:bg-slate-400"
       >
         {pending ? "Saving..." : "Add term"}
       </button>
@@ -169,7 +169,7 @@ export function SectionForm({
       <button
         type="submit"
         disabled={disabled}
-        className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:bg-slate-300"
+        className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:bg-slate-300"
       >
         {pending ? "Saving..." : "Add section"}
       </button>
@@ -245,7 +245,7 @@ export function SubjectForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:bg-slate-400"
+        className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8] disabled:bg-slate-400"
       >
         {pending ? "Saving..." : "Add subject"}
       </button>

@@ -25,7 +25,7 @@ export default async function IdCardPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
           <IdCard className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
@@ -54,7 +54,7 @@ export default async function IdCardPage() {
       {session ? (
         ownCard ? (
           <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-slate-900 px-6 py-4 text-white">
+            <div className="flex items-center justify-between bg-[#2563eb] px-6 py-4 text-white">
               <div>
                 <p className="text-xs font-medium text-slate-300">
                   Madan Mohan Malaviya University of Technology

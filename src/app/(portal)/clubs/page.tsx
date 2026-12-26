@@ -31,7 +31,7 @@ export default async function ClubsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
           <Users className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
@@ -154,7 +154,7 @@ export default async function ClubsPage() {
                         className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                           event.isRegistered
                             ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                            : "bg-slate-900 text-white hover:bg-slate-800"
+                            : "bg-[#2563eb] text-white hover:bg-[#1d4ed8]"
                         }`}
                       >
                         {event.isRegistered ? "Cancel RSVP" : "Register"}

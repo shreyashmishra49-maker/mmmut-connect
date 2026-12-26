@@ -51,24 +51,24 @@ export default async function AdminLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f3f4f6] text-[#102a43]">
-      <header className="bg-[#102a43] text-white">
+      <header className="border-b border-[#e5e7eb] bg-white text-[#102a43]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563eb]">
-              <Shield className="h-5 w-5 text-white" aria-hidden="true" />
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
+              <Shield className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-[#102a43]">
                 MMMUT UniConnect · Admin Console
               </p>
-              <p className="text-xs text-[#dbeafe]/80">{session.email}</p>
+              <p className="text-xs text-[#647585]">{session.email}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard"
-              className="rounded-lg border border-white/25 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/10"
+              className="rounded-lg border border-[#c3cad0] bg-white px-3 py-1.5 text-xs font-medium text-[#102a43] transition hover:bg-[#f3f4f6]"
             >
               Portal
             </Link>
@@ -76,12 +76,12 @@ export default async function AdminLayout({
           </div>
         </div>
 
-        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto border-t border-white/10 px-6 py-2">
+        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto border-t border-[#f3f4f6] px-6 py-2">
           {ADMIN_NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-[#dbeafe] transition hover:bg-white/10 hover:text-white"
+              className="whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-[#4b5563] transition hover:bg-[#eef4ff] hover:text-[#2563eb]"
             >
               {item.label}
             </Link>

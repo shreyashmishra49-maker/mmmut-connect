@@ -13,8 +13,8 @@ export default function RegisterPage() {
   const supabaseReady = isSupabaseConfigured();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#001848] via-[#102a43] to-[#1a3a5c] px-6 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f3f4f6] px-6 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#c3cad0] bg-white p-8 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm">
             <UserPlus className="h-5 w-5" aria-hidden="true" />

@@ -262,7 +262,7 @@ export default async function DashboardPage() {
           {session?.role === "admin" ? (
             <Link
               href="/admin"
-              className="rounded-full bg-[#102a43] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1a3a5c]"
+              className="rounded-full border border-[#2563eb] bg-[#eef4ff] px-4 py-1.5 text-xs font-semibold text-[#2563eb] transition hover:bg-[#2563eb] hover:text-white"
             >
               Admin Console
             </Link>
