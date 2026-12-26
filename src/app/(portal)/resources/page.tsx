@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Download, Search, Trash2 } from "lucide-react";
+import { Download, Trash2 } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth/session";
-import { isSupabaseConfigured } from "@/lib/env";
 import { listResources } from "@/features/resources/queries";
 import { deleteResourceAction } from "@/features/resources/actions";
 import {
@@ -9,7 +8,6 @@ import {
   RESOURCE_TYPE_LABELS,
 } from "@/features/resources/schemas";
 import { ResourceUploadForm } from "@/features/resources/components/resource-upload-form";
-import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
 
 export const metadata = {
   title: "Digital Library",
@@ -17,13 +15,13 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-const FEATURED_COLLECTIONS = [
-  { num: "01", title: "Engineering Mathematics", sub: "Advanced Academic Collection", type: "notes" },
-  { num: "02", title: "Data Structures", sub: "Newly Added Manuals", type: "lab_manual" },
-  { num: "03", title: "Thermodynamics", sub: "Core Academic Material", type: "notes" },
-  { num: "04", title: "Digital Logic Design", sub: "Faculty Recommended", type: "syllabus" },
-  { num: "05", title: "Modern Control", sub: "Digital Resource Library", type: "pyq" },
-  { num: "06", title: "Communication Systems", sub: "Advanced Research Material", type: "assignment" },
+const FEATURED_RESOURCES = [
+  { img: "/wix/lib-1.jpg", title: "Engineering Mathematics", sub: "Advanced Academic Collection", type: "notes" },
+  { img: "/wix/lib-2.jpg", title: "Data Structures", sub: "Newly Added Manuals", type: "lab_manual" },
+  { img: "/wix/lib-3.jpg", title: "Thermodynamics", sub: "Core Academic Material", type: "notes" },
+  { img: "/wix/lib-4.jpg", title: "Digital Logic Design", sub: "Faculty Recommended", type: "syllabus" },
+  { img: "/wix/lib-5.jpg", title: "Modern Control", sub: "Digital Resource Library", type: "pyq" },
+  { img: "/wix/lib-6.jpg", title: "Communication Systems", sub: "Advanced Research Material", type: "assignment" },
 ] as const;
 
 function formatFileSize(bytes: number | null): string {
@@ -40,7 +38,6 @@ export default async function ResourcesPage({
 }) {
   const { type, q } = await searchParams;
   const searchQuery = q?.trim().toLowerCase() ?? "";
-  const supabaseReady = isSupabaseConfigured();
   const session = await getCurrentSession();
   const canUpload = session?.role === "faculty" || session?.role === "admin";
 
@@ -58,172 +55,131 @@ export default async function ResourcesPage({
     : rawItems;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      {/* Navy Hero Search Band matching Wix /digital-library */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#001848] via-[#102a43] to-[#1a3a5c] p-6 text-white shadow-sm sm:p-8">
-        <p className="text-xs font-bold tracking-widest text-[#93c5fd] uppercase">
-          Digital Library
-        </p>
-        <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-          Find Your Resources
-        </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#dbeafe]/90">
-          Search our digital library of lecture notes, syllabi, lab manuals, and
-          previous year question papers tailored for MMMUT students and faculty.
-        </p>
+    <div className="bg-white">
+      {/* Exact Centered Hero & Full-Width Stacked Search matching Wix digital-library.png */}
+      <section className="bg-[#f8fafc] px-6 py-16 text-center sm:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
+            Find Your Resources
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4b5563] sm:text-base">
+            Search our extensive digital library of academic journals, research
+            papers, and technical books. Explore knowledge tailored for MMMUT
+            Gorakhpur students and faculty.
+          </p>
 
-        <form
-          action="/resources"
-          method="get"
-          className="mt-5 flex flex-wrap gap-2.5"
-        >
-          {type ? <input type="hidden" name="type" value={type} /> : null}
-          <div className="relative flex-1 min-w-[220px]">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#647585]"
-              aria-hidden="true"
-            />
+          <form action="/resources" method="get" className="mt-8 space-y-3">
+            {type ? <input type="hidden" name="type" value={type} /> : null}
             <input
               name="q"
               defaultValue={q ?? ""}
-              placeholder="Search Query (title, subject, or keyword)..."
-              className="w-full rounded-lg bg-white py-2.5 pr-4 pl-10 text-sm text-[#102a43] placeholder:text-[#647585] focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
+              placeholder="Search by title, author, or subject..."
+              className="w-full border-b border-[#c3cad0] bg-transparent px-3 py-3 text-sm text-[#102a43] placeholder:text-[#9ca3af] focus:border-[#2563eb] focus:outline-none"
             />
+            <button
+              type="submit"
+              className="w-full rounded-[4px] bg-[#2563eb] py-3 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+            >
+              Search
+            </button>
+          </form>
+
+          {/* Exact centered row of outlined blue pill buttons */}
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href={q ? `/resources?q=${encodeURIComponent(q)}` : "/resources"}
+              className={`rounded-full border px-5 py-2 text-xs font-medium transition ${
+                !type
+                  ? "border-[#2563eb] bg-[#2563eb] text-white"
+                  : "border-[#2563eb]/60 bg-white text-[#2563eb] hover:bg-[#eef4ff]"
+              }`}
+            >
+              All Resources
+            </Link>
+            {RESOURCE_TYPES.slice(0, 4).map((rt) => (
+              <Link
+                key={rt}
+                href={`/resources?type=${rt}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
+                className={`rounded-full border px-5 py-2 text-xs font-medium transition ${
+                  type === rt
+                    ? "border-[#2563eb] bg-[#2563eb] text-white"
+                    : "border-[#2563eb]/60 bg-white text-[#2563eb] hover:bg-[#eef4ff]"
+                }`}
+              >
+                {RESOURCE_TYPE_LABELS[rt]}
+              </Link>
+            ))}
           </div>
-          <button
-            type="submit"
-            className="rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
-          >
-            Search
-          </button>
-        </form>
+        </div>
       </section>
 
-      {!supabaseReady ? (
-        <SupabaseSetupBanner moduleName="Digital Library" />
-      ) : !session ? (
-        <SupabaseSetupBanner moduleName="Digital Library" requiresAuth />
-      ) : null}
-
-      {canUpload ? <ResourceUploadForm subjects={subjects} /> : null}
-
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href={q ? `/resources?q=${encodeURIComponent(q)}` : "/resources"}
-          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-            !type
-              ? "bg-[#2563eb] text-white"
-              : "border border-[#c3cad0] bg-white text-[#102a43] hover:bg-[#eef4ff]"
-          }`}
-        >
-          All Resources
-        </Link>
-        {RESOURCE_TYPES.map((rt) => (
-          <Link
-            key={rt}
-            href={`/resources?type=${rt}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-              type === rt
-                ? "bg-[#2563eb] text-white"
-                : "border border-[#c3cad0] bg-white text-[#102a43] hover:bg-[#eef4ff]"
-            }`}
-          >
-            {RESOURCE_TYPE_LABELS[rt]}
-          </Link>
-        ))}
-      </div>
-
-      {/* Featured Resources 01–06 grid matching Wix /digital-library */}
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-[#102a43]">
+      {/* Exact Featured Resources 2×3 Photo Grid matching Wix digital-library.png */}
+      <section className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10">
+        <h2 className="text-center text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
           Featured Resources
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_COLLECTIONS.map((col) => (
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {FEATURED_RESOURCES.map((res) => (
             <Link
-              key={col.num}
-              href={`/resources?type=${col.type}`}
-              className="group flex items-start gap-4 rounded-2xl border border-[#c3cad0]/80 bg-white p-5 shadow-sm transition hover:border-[#2563eb]/50 hover:shadow-md"
+              key={res.title}
+              href={`/resources?type=${res.type}`}
+              className="group relative overflow-hidden bg-[#f3f4f6]"
             >
-              <span className="font-mono text-2xl font-bold text-[#2563eb]/80">
-                {col.num}
-              </span>
-              <div>
-                <h3 className="text-sm font-bold text-[#102a43] group-hover:text-[#2563eb]">
-                  {col.title}
-                </h3>
-                <p className="mt-1 text-xs text-[#647585]">{col.sub}</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={res.img}
+                alt={res.title}
+                className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102a43]/80 via-[#102a43]/30 to-transparent p-5 opacity-0 transition group-hover:opacity-100">
+                <p className="text-base font-bold text-white">{res.title}</p>
+                <p className="text-xs text-[#dbeafe]">{res.sub}</p>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {error ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
-          Could not load resources: {error}
-        </p>
-      ) : null}
+      {/* Functional Upload & Private Signed-URL Downloads Section */}
+      <section className="mx-auto max-w-[1360px] space-y-6 px-6 pb-20 sm:px-10">
+        {canUpload ? <ResourceUploadForm subjects={subjects} /> : null}
 
-      {/* Uploaded Files List (Signed URL downloads) */}
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-[#102a43]">
-          Library Uploads
-        </h2>
-        {items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#c3cad0] bg-white p-8 text-center text-sm text-[#647585]">
-            No matching resources uploaded yet. Faculty &amp; administrators can
-            upload files to the private Storage bucket once Supabase is
-            connected.
-          </div>
-        ) : (
+        {error ? (
+          <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+            Could not load resources: {error}
+          </p>
+        ) : null}
+
+        {items.length > 0 ? (
           <div className="space-y-3">
+            <h2 className="text-xl font-bold text-[#102a43]">Library Uploads</h2>
             {items.map((item) => {
               const canDelete =
-                session?.role === "admin" ||
-                session?.userId === item.uploaded_by;
+                session?.role === "admin" || session?.userId === item.uploaded_by;
               const sizeLabel = formatFileSize(item.file_size_bytes);
-
               return (
                 <article
                   key={item.id}
-                  className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#c3cad0]/80 bg-white p-5 shadow-sm"
+                  className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5e7eb] py-4"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#dbeafe] px-2.5 py-0.5 text-[11px] font-semibold text-[#2563eb]">
-                        {RESOURCE_TYPE_LABELS[item.resource_type]}
-                      </span>
-                      {item.semester_number ? (
-                        <span className="text-[11px] text-[#647585]">
-                          Sem {item.semester_number}
-                        </span>
-                      ) : null}
-                      {item.subjectLabel ? (
-                        <span className="text-[11px] text-[#647585]">
-                          {item.subjectLabel}
-                        </span>
-                      ) : null}
-                    </div>
-                    <h3 className="mt-2 text-sm font-bold text-[#102a43]">
+                  <div>
+                    <p className="text-xs font-semibold text-[#2563eb] uppercase">
+                      {RESOURCE_TYPE_LABELS[item.resource_type]}
+                      {item.semester_number ? ` · Sem ${item.semester_number}` : ""}
+                    </p>
+                    <h3 className="mt-1 text-base font-bold text-[#102a43]">
                       {item.title}
                     </h3>
-                    {item.description ? (
-                      <p className="mt-1 text-xs text-[#647585]">
-                        {item.description}
-                      </p>
-                    ) : null}
-                    <p className="mt-1.5 font-mono text-[11px] text-[#647585]/80">
+                    <p className="text-xs text-[#647585]">
                       {item.original_filename}
                       {sizeLabel ? ` · ${sizeLabel}` : ""}
                     </p>
                   </div>
-
                   <div className="flex items-center gap-2">
                     <a
                       href={`/api/resources/${item.id}/download`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#2563eb] px-4 py-1.5 text-xs font-semibold text-[#2563eb] hover:bg-[#2563eb] hover:text-white"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       Download
@@ -234,7 +190,7 @@ export default async function ResourcesPage({
                         <button
                           type="submit"
                           aria-label={`Delete ${item.title}`}
-                          className="rounded-md p-1.5 text-[#647585] hover:bg-red-50 hover:text-red-600"
+                          className="p-1.5 text-[#647585] hover:text-red-600"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -245,7 +201,7 @@ export default async function ResourcesPage({
               );
             })}
           </div>
-        )}
+        ) : null}
       </section>
     </div>
   );

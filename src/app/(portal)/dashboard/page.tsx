@@ -1,14 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Bell, ClipboardCheck, GraduationCap, Shield, Award } from "lucide-react";
 import { CAMPUS_MODULES } from "@/lib/constants/modules";
-import { ROLE_LABELS } from "@/lib/auth/roles";
 import { getCurrentSession } from "@/lib/auth/session";
-import { isSupabaseConfigured } from "@/lib/env";
 import { listNotices } from "@/features/notices/queries";
 import { getAttendanceDashboardData } from "@/features/attendance/queries";
 import { getExamPortalData } from "@/features/exams/queries";
 import { listUnifiedCalendar } from "@/features/calendar/queries";
-import { ModuleIcon } from "@/components/layout/module-icon";
 
 export const metadata = {
   title: "Dashboard",
@@ -19,37 +15,37 @@ export const dynamic = "force-dynamic";
 const ACTIVITY_SLOTS = [
   {
     dateLabel: "LIVE",
-    title: "Examination Schedules & Circulars",
-    badge: "Important",
-    badgeClass: "bg-red-50 text-red-700",
+    title: "Mid-Semester & Exam Schedules",
+    badge: "IMPORTANT",
+    badgeClass: "bg-[#dbeafe] text-[#1d4ed8]",
     href: "/exams",
   },
   {
     dateLabel: "LIVE",
-    title: "Workshops & Campus Event Registrations",
-    badge: "Upcoming",
-    badgeClass: "bg-[#dbeafe] text-[#2563eb]",
+    title: "Workshop & Event Registrations",
+    badge: "UPCOMING",
+    badgeClass: "bg-[#f3f4f6] text-[#374151]",
     href: "/clubs",
   },
   {
     dateLabel: "LIVE",
     title: "Fee Deadlines & Payment Receipts",
-    badge: "Deadline",
-    badgeClass: "bg-amber-50 text-amber-800",
+    badge: "DEADLINE",
+    badgeClass: "bg-[#e0edff] text-[#2563eb]",
     href: "/fees",
   },
   {
     dateLabel: "LIVE",
-    title: "University Notices & Announcements",
-    badge: "General",
-    badgeClass: "bg-[#f3f4f6] text-[#102a43]",
+    title: "Official Campus Notices & Circulars",
+    badge: "GENERAL",
+    badgeClass: "bg-[#f3f4f6] text-[#4b5563]",
     href: "/notices",
   },
   {
     dateLabel: "LIVE",
-    title: "Academic Holidays & Calendar Events",
-    badge: "New",
-    badgeClass: "bg-emerald-50 text-emerald-700",
+    title: "Academic Holidays & Planning Feed",
+    badge: "NEW",
+    badgeClass: "bg-[#dbeafe] text-[#2563eb]",
     href: "/calendar",
   },
 ] as const;
@@ -63,18 +59,13 @@ function formatShortDate(isoDate: string): string {
 }
 
 export default async function DashboardPage() {
-  const supabaseReady = isSupabaseConfigured();
   const session = await getCurrentSession();
 
-  const visibleModules = session
-    ? CAMPUS_MODULES.filter((mod) => mod.roles.includes(session.role))
-    : CAMPUS_MODULES;
-
-  // Live KPI metrics when connected & authenticated (never fabricated!)
-  let attendanceLabel = "—";
-  let gpaLabel = "— / 10.0";
-  let creditsLabel = "—";
-  let noticeCountLabel = "—";
+  // Live metrics from Supabase when authenticated (never fabricated values)
+  let gpaValue = "— / 10.0";
+  let attendanceValue = "—";
+  let creditsValue = "—";
+  let noticesValue = "0 Active";
 
   const activityItems: {
     id: string;
@@ -93,19 +84,13 @@ export default async function DashboardPage() {
       listUnifiedCalendar(session.userId, session.role === "admin"),
     ]);
 
-    noticeCountLabel = `${noticesRes.items.length} Active`;
+    noticesValue = `${noticesRes.items.length} Active`;
 
     if (attendanceRes.summaries.length > 0) {
-      const totalAttended = attendanceRes.summaries.reduce(
-        (sum, s) => sum + s.attended,
-        0,
-      );
-      const totalSessions = attendanceRes.summaries.reduce(
-        (sum, s) => sum + s.total,
-        0,
-      );
-      if (totalSessions > 0) {
-        attendanceLabel = `${Math.round((totalAttended / totalSessions) * 100)}% Overall`;
+      const attended = attendanceRes.summaries.reduce((s, x) => s + x.attended, 0);
+      const total = attendanceRes.summaries.reduce((s, x) => s + x.total, 0);
+      if (total > 0) {
+        attendanceValue = `${Math.round((attended / total) * 100)}% Overall`;
       }
     }
 
@@ -113,11 +98,11 @@ export default async function DashboardPage() {
       (r) => r.student_id === session.userId && r.max_marks > 0,
     );
     if (ownResults.length > 0) {
-      const avgPct =
+      const avg =
         ownResults.reduce((s, r) => s + r.marks_obtained / r.max_marks, 0) /
         ownResults.length;
-      gpaLabel = `${(avgPct * 10).toFixed(2)} / 10.0`;
-      creditsLabel = `${ownResults.length} Results`;
+      gpaValue = `${(avg * 10).toFixed(2)} / 10.0`;
+      creditsValue = `${ownResults.length} Results`;
     }
 
     for (const n of noticesRes.items.slice(0, 3)) {
@@ -125,11 +110,11 @@ export default async function DashboardPage() {
         id: `n-${n.id}`,
         dateLabel: formatShortDate(n.published_at),
         title: n.title,
-        badge: n.category === "urgent" ? "Important" : n.category,
+        badge: (n.category === "urgent" ? "IMPORTANT" : n.category.toUpperCase()),
         badgeClass:
           n.category === "urgent"
-            ? "bg-red-50 text-red-700"
-            : "bg-[#dbeafe] text-[#2563eb]",
+            ? "bg-[#dbeafe] text-[#1d4ed8]"
+            : "bg-[#f3f4f6] text-[#374151]",
         href: "/notices",
       });
     }
@@ -139,213 +124,149 @@ export default async function DashboardPage() {
         id: `c-${ev.id}`,
         dateLabel: formatShortDate(ev.date),
         title: ev.title,
-        badge: ev.source === "holiday" ? "Holiday" : "Upcoming",
-        badgeClass:
-          ev.source === "holiday"
-            ? "bg-emerald-50 text-emerald-700"
-            : "bg-amber-50 text-amber-800",
+        badge: ev.source === "holiday" ? "HOLIDAY" : "UPCOMING",
+        badgeClass: "bg-[#e0edff] text-[#2563eb]",
         href: "/calendar",
       });
     }
+  } else {
+    noticesValue = "Sign in";
+    attendanceValue = "Sign in";
+    creditsValue = "Sign in";
   }
 
-  const kpiCards = [
-    {
-      label: "Current GPA",
-      value: gpaLabel,
-      sub: session ? "From published exam results" : "Sign in to load",
-      icon: GraduationCap,
-      href: "/exams",
-    },
-    {
-      label: "Attendance",
-      value: attendanceLabel,
-      sub: session ? "Across marked sessions" : "Sign in to load",
-      icon: ClipboardCheck,
-      href: "/attendance",
-    },
-    {
-      label: "Earned Credits",
-      value: creditsLabel,
-      sub: session ? "Verified academic records" : "Sign in to load",
-      icon: Award,
-      href: "/exams",
-    },
-    {
-      label: "New Notices",
-      value: noticeCountLabel,
-      sub: session ? "Official campus circulars" : "Sign in to load",
-      icon: Bell,
-      href: "/notices",
-    },
-  ] as const;
+  const feedToRender =
+    activityItems.length > 0 ? activityItems.slice(0, 5) : ACTIVITY_SLOTS;
 
-  const feedToRender = activityItems.length > 0 ? activityItems.slice(0, 5) : ACTIVITY_SLOTS;
+  const visibleModules = session
+    ? CAMPUS_MODULES.filter((m) => m.roles.includes(session.role))
+    : CAMPUS_MODULES;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      {/* Greeting Banner */}
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-[#001848] via-[#102a43] to-[#1a3a5c] p-6 text-white shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold tracking-widest text-[#93c5fd] uppercase">
-              MMMUT UniConnect · Dashboard
-            </p>
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-              {session?.profile?.full_name
-                ? `Welcome back, ${session.profile.full_name}`
-                : "Welcome back"}
-            </h1>
-            <p className="mt-1.5 text-sm text-[#dbeafe]/90">
-              {session
-                ? `Active role: ${ROLE_LABELS[session.role]} · Live Supabase session`
-                : supabaseReady
-                  ? "Sign in to view your live GPA, attendance, credits, notices, and activity feed."
-                  : "Preview layout matching your MMMUT UniConnect model. Connect Supabase in .env.local to populate live metrics."}
-            </p>
+    <div className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10 sm:py-16">
+      {/* Exact 2-Column Split Hero matching Wix dashboard.png */}
+      <section className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight text-[#102a43] sm:text-5xl">
+            {session?.profile?.full_name
+              ? `Welcome back, ${session.profile.full_name}`
+              : "Welcome back"}
+          </h1>
+
+          {/* Exact 2×2 Borderless KPI Grid matching Wix dashboard.png */}
+          <div className="mt-10 grid grid-cols-2 gap-x-10 gap-y-10 sm:max-w-lg">
+            <div>
+              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+                Current GPA
+              </p>
+              <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
+                {gpaValue}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+                Attendance
+              </p>
+              <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
+                {attendanceValue}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+                Earned Credits
+              </p>
+              <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
+                {creditsValue}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium tracking-wider text-[#647585] uppercase">
+                New Notices
+              </p>
+              <p className="mt-1.5 text-2xl font-bold text-[#102a43]">
+                {noticesValue}
+              </p>
+            </div>
           </div>
 
-          {session?.role === "admin" ? (
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
-            >
-              <Shield className="h-4 w-4" aria-hidden="true" />
-              Open Admin Console
-            </Link>
-          ) : !session ? (
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
-            >
-              Login Now
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+          {!session ? (
+            <div className="mt-10">
+              <Link
+                href="/login"
+                className="inline-flex rounded-full bg-[#2563eb] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+              >
+                Login Now
+              </Link>
+            </div>
           ) : null}
         </div>
+
+        <div className="flex justify-center lg:justify-end">
+          {/* Exact vertical rounded portrait card matching Wix dashboard.png */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wix/dash-student.jpg"
+            alt="MMMUT Campus Student"
+            className="aspect-[3/4] w-full max-w-[380px] rounded-[24px] object-cover shadow-2xl"
+          />
+        </div>
       </section>
 
-      {/* Exact 4-Column KPI Row matching Wix Dashboard */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {kpiCards.map((kpi) => {
-          const Icon = kpi.icon;
-          return (
+      {/* Exact Campus Activity Feed matching Wix dashboard.png */}
+      <section className="mt-20">
+        <h2 className="text-3xl font-bold tracking-tight text-[#102a43] sm:text-4xl">
+          Campus Activity Feed
+        </h2>
+
+        <div className="mt-8 border-t border-[#4b5563]/60">
+          {feedToRender.map((item, idx) => (
             <Link
-              key={kpi.label}
-              href={kpi.href}
-              className="group rounded-2xl border border-[#c3cad0]/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563eb]/50 hover:shadow-md"
+              key={"id" in item ? item.id : `slot-${idx}`}
+              href={item.href}
+              className="flex flex-wrap items-center justify-between gap-4 border-b border-[#4b5563]/60 py-5 transition hover:bg-[#f3f4f6]/60 sm:px-1"
             >
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold tracking-wider text-[#647585] uppercase">
-                  {kpi.label}
-                </p>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563eb] transition group-hover:bg-[#2563eb] group-hover:text-white">
-                  <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+              <div className="flex items-center gap-8 sm:gap-14">
+                <span className="w-16 shrink-0 text-sm font-bold tracking-wide text-[#2563eb] uppercase">
+                  {item.dateLabel}
+                </span>
+                <span className="text-sm font-bold text-[#102a43] sm:text-base">
+                  {item.title}
                 </span>
               </div>
-              <p className="mt-3 text-2xl font-bold tracking-tight text-[#102a43]">
-                {kpi.value}
-              </p>
-              <p className="mt-1 text-xs text-[#647585]">{kpi.sub}</p>
-            </Link>
-          );
-        })}
-      </section>
 
-      {/* Campus Activity Feed (Exact Wix Date-Badge + Title + Tag Layout) */}
-      <section className="overflow-hidden rounded-2xl border border-[#c3cad0]/80 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-[#f3f4f6] px-6 py-4">
-          <div>
-            <h2 className="text-base font-bold text-[#102a43]">
-              Campus Activity Feed
-            </h2>
-            <p className="text-xs text-[#647585]">
-              {activityItems.length > 0
-                ? "Latest notices, exams, events, and holidays."
-                : "Connect Supabase to stream real-time campus announcements and deadlines."}
-            </p>
-          </div>
-          <Link
-            href="/notices"
-            className="text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8]"
-          >
-            View All
-          </Link>
-        </div>
-
-        <ul className="divide-y divide-[#f3f4f6]">
-          {feedToRender.map((item, idx) => (
-            <li key={"id" in item ? item.id : `slot-${idx}`}>
-              <Link
-                href={item.href}
-                className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 transition hover:bg-[#eef4ff]/60"
+              <span
+                className={`rounded-full px-3.5 py-1 text-[10px] font-semibold tracking-wider uppercase ${item.badgeClass}`}
               >
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex w-16 shrink-0 items-center justify-center rounded-lg bg-[#102a43] px-2 py-1.5 font-mono text-[11px] font-bold text-white">
-                    {item.dateLabel}
-                  </span>
-                  <span className="text-sm font-semibold text-[#102a43]">
-                    {item.title}
-                  </span>
-                </div>
-                <span
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize ${item.badgeClass}`}
-                >
-                  {item.badge}
-                </span>
-              </Link>
-            </li>
+                {item.badge}
+              </span>
+            </Link>
           ))}
-        </ul>
+        </div>
       </section>
 
-      {/* Complete 10-Module Quick Access Grid */}
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-[#102a43]">
-          All Campus Modules
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Clean Quick-Links Strip for All Portal Modules */}
+      <section className="mt-16 border-t border-[#e5e7eb] pt-10">
+        <p className="text-xs font-semibold tracking-wider text-[#647585] uppercase">
+          Portal Services
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
           {visibleModules.map((mod) => (
             <Link
               key={mod.id}
               href={mod.href}
-              id={mod.id}
-              className="group flex scroll-mt-6 flex-col rounded-2xl border border-[#c3cad0]/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563eb]/50 hover:shadow-md"
+              className="rounded-full border border-[#c3cad0] bg-white px-4 py-1.5 text-xs font-medium text-[#102a43] transition hover:border-[#2563eb] hover:text-[#2563eb]"
             >
-              <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563eb] transition group-hover:bg-[#2563eb] group-hover:text-white">
-                  <ModuleIcon name={mod.iconName} className="h-5 w-5" />
-                </span>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                  Ready
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-sm font-bold text-[#102a43] group-hover:text-[#2563eb]">
-                {mod.title}
-              </h3>
-              <p className="mt-1 flex-1 text-xs leading-relaxed text-[#647585]">
-                {mod.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f3f4f6] pt-3">
-                <div className="flex flex-wrap gap-1">
-                  {mod.roles.map((role) => (
-                    <span
-                      key={role}
-                      className="rounded bg-[#f3f4f6] px-2 py-0.5 text-[10px] font-medium text-[#647585]"
-                    >
-                      {ROLE_LABELS[role]}
-                    </span>
-                  ))}
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb]">
-                  Open
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </div>
+              {mod.title}
             </Link>
           ))}
+          {session?.role === "admin" ? (
+            <Link
+              href="/admin"
+              className="rounded-full bg-[#102a43] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1a3a5c]"
+            >
+              Admin Console
+            </Link>
+          ) : null}
         </div>
       </section>
     </div>
