@@ -42,111 +42,127 @@ export function HeaderMenu({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open navigation menu"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
         className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#102a43] transition hover:bg-[#f3f4f6]"
       >
-        <Menu className="h-6 w-6 stroke-[1.6]" aria-hidden="true" />
+        {open ? (
+          <X className="h-6 w-6 stroke-[1.6]" aria-hidden="true" />
+        ) : (
+          <Menu className="h-6 w-6 stroke-[1.6]" aria-hidden="true" />
+        )}
       </button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div className="fixed inset-x-0 top-16 z-50">
+          {/* Backdrop */}
           <div
             aria-hidden="true"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-[#102a43]/40 backdrop-blur-[1px]"
+            className="fixed inset-0 top-16 bg-[#102a43]/30 backdrop-blur-[1px]"
           />
 
-          <aside className="relative z-10 flex h-full w-full max-w-xs flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#e5e7eb] px-6 py-4">
-              <span className="text-sm font-bold text-[#102a43]">
-                MMMUT UniConnect
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#102a43] hover:bg-[#f3f4f6]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <nav className="flex-1 overflow-y-auto px-4 py-5">
-              <p className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-[#647585] uppercase">
-                Navigation
-              </p>
-              <ul className="space-y-0.5">
-                {PRIMARY_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-[#102a43] transition hover:bg-[#eef4ff] hover:text-[#2563eb]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="px-3 pt-6 pb-2 text-[11px] font-semibold tracking-wider text-[#647585] uppercase">
-                Campus Services
-              </p>
-              <ul className="space-y-0.5">
-                {PORTAL_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm text-[#647585] transition hover:bg-[#f3f4f6] hover:text-[#102a43]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                {isAdmin ? (
-                  <li>
-                    <Link
-                      href="/admin"
-                      onClick={() => setOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#2563eb] transition hover:bg-[#eef4ff]"
-                    >
-                      Admin Console
-                    </Link>
-                  </li>
-                ) : null}
-              </ul>
-            </nav>
-
-            <div className="border-t border-[#e5e7eb] px-6 py-4">
-              {isSignedIn ? (
-                <div className="space-y-2.5">
-                  {userEmail ? (
-                    <p className="truncate text-xs text-[#647585]">
-                      {userEmail}
-                    </p>
-                  ) : null}
-                  <form action={signOutAction}>
-                    <button
-                      type="submit"
-                      className="w-full rounded-full border border-[#c3cad0] px-4 py-2 text-xs font-semibold text-[#102a43] hover:bg-[#f3f4f6]"
-                    >
-                      Sign Out
-                    </button>
-                  </form>
+          {/* Wide multi-column dropdown panel — all categories visible at once */}
+          <div className="relative z-10 max-h-[85vh] overflow-y-auto border-b border-[#c3cad0] bg-white shadow-xl">
+            <div className="mx-auto max-w-[1440px] px-6 py-7 sm:px-10">
+              <div className="grid gap-8 md:grid-cols-[1.2fr_1.2fr_0.7fr]">
+                {/* Column 1: Navigation (3x3 / 2-col grid so all 9 visible at once) */}
+                <div>
+                  <p className="pb-3 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
+                    Navigation
+                  </p>
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+                    {PRIMARY_LINKS.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-[#102a43] transition hover:bg-[#eef4ff] hover:text-[#2563eb]"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="block w-full rounded-full bg-[#2563eb] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
-                >
-                  Login Now
-                </Link>
-              )}
+
+                {/* Column 2: Campus Services (multi-column so all 7 visible at once) */}
+                <div className="border-t border-[#e5e7eb] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+                  <p className="pb-3 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
+                    Campus Services
+                  </p>
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                    {PORTAL_LINKS.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm text-[#4b5563] transition hover:bg-[#f3f4f6] hover:text-[#102a43]"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                    {isAdmin ? (
+                      <li>
+                        <Link
+                          href="/admin"
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#2563eb] transition hover:bg-[#eef4ff]"
+                        >
+                          Admin Console
+                        </Link>
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+
+                {/* Column 3: Account Action */}
+                <div className="flex flex-col justify-between border-t border-[#e5e7eb] pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+                  <div>
+                    <p className="pb-3 text-[11px] font-bold tracking-wider text-[#647585] uppercase">
+                      Account
+                    </p>
+                    {isSignedIn ? (
+                      <div className="space-y-3">
+                        {userEmail ? (
+                          <p className="truncate text-xs text-[#647585]">
+                            {userEmail}
+                          </p>
+                        ) : null}
+                        <form action={signOutAction}>
+                          <button
+                            type="submit"
+                            className="w-full rounded-full border border-[#c3cad0] px-5 py-2.5 text-xs font-semibold text-[#102a43] transition hover:bg-[#f3f4f6]"
+                          >
+                            Sign Out
+                          </button>
+                        </form>
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5">
+                        <Link
+                          href="/login"
+                          onClick={() => setOpen(false)}
+                          className="block w-full rounded-full bg-[#2563eb] px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#1d4ed8]"
+                        >
+                          Login Now
+                        </Link>
+                        <Link
+                          href="/register"
+                          onClick={() => setOpen(false)}
+                          className="block w-full rounded-full border border-[#2563eb] px-5 py-2 text-center text-xs font-semibold text-[#2563eb] transition hover:bg-[#eef4ff]"
+                        >
+                          Create Account
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
-          </aside>
+          </div>
         </div>
       ) : null}
     </>
