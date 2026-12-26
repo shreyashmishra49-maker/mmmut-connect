@@ -472,6 +472,144 @@ export type Database = {
         };
         Relationships: [];
       };
+      resources: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          resource_type:
+            | "notes"
+            | "syllabus"
+            | "pyq"
+            | "assignment"
+            | "lab_manual"
+            | "other";
+          subject_id: string | null;
+          branch_id: string | null;
+          semester_number: number | null;
+          storage_path: string;
+          original_filename: string;
+          mime_type: string | null;
+          file_size_bytes: number | null;
+          uploaded_by: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          resource_type?:
+            | "notes"
+            | "syllabus"
+            | "pyq"
+            | "assignment"
+            | "lab_manual"
+            | "other";
+          subject_id?: string | null;
+          branch_id?: string | null;
+          semester_number?: number | null;
+          storage_path: string;
+          original_filename: string;
+          mime_type?: string | null;
+          file_size_bytes?: number | null;
+          uploaded_by: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          resource_type?:
+            | "notes"
+            | "syllabus"
+            | "pyq"
+            | "assignment"
+            | "lab_manual"
+            | "other";
+          subject_id?: string | null;
+          branch_id?: string | null;
+          semester_number?: number | null;
+          storage_path?: string;
+          original_filename?: string;
+          mime_type?: string | null;
+          file_size_bytes?: number | null;
+          uploaded_by?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      attendance_sessions: {
+        Row: {
+          id: string;
+          subject_id: string;
+          section_id: string;
+          faculty_id: string;
+          session_date: string;
+          start_time: string | null;
+          topic: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          subject_id: string;
+          section_id: string;
+          faculty_id: string;
+          session_date: string;
+          start_time?: string | null;
+          topic?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          subject_id?: string;
+          section_id?: string;
+          faculty_id?: string;
+          session_date?: string;
+          start_time?: string | null;
+          topic?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      attendance_records: {
+        Row: {
+          id: string;
+          session_id: string;
+          student_id: string;
+          status: "present" | "absent" | "late" | "excused";
+          remarks: string | null;
+          marked_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          session_id: string;
+          student_id: string;
+          status: "present" | "absent" | "late" | "excused";
+          remarks?: string | null;
+          marked_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          session_id?: string;
+          student_id?: string;
+          status?: "present" | "absent" | "late" | "excused";
+          remarks?: string | null;
+          marked_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {

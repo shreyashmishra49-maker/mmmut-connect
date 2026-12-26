@@ -135,6 +135,7 @@ Health check: `GET /api/health` returns `{ status, service, supabaseConfigured, 
 3. Apply migrations in order via the Supabase SQL Editor or CLI:
    - `supabase/migrations/0001_core_identity_and_academics.sql`
    - `supabase/migrations/0002_campus_info_core.sql`
+   - `supabase/migrations/0003_academic_workflows.sql` (also provisions private Storage bucket `academic-resources` with signed-URL policies)
 4. Self-registration strictly creates unverified `student` profiles. To promote your first administrator safely (never commit real emails to Git), run in the Supabase SQL Editor after signing up:
 
 ```sql

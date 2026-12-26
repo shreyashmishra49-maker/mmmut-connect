@@ -1,0 +1,185 @@
+import { AlertTriangle, ClipboardCheck, Trash2 } from "lucide-react";
+import { getCurrentSession } from "@/lib/auth/session";
+import { isSupabaseConfigured } from "@/lib/env";
+import { getAttendanceDashboardData } from "@/features/attendance/queries";
+import { deleteAttendanceSessionAction } from "@/features/attendance/actions";
+import { MIN_ATTENDANCE_THRESHOLD } from "@/features/attendance/schemas";
+import { AttendanceSessionForm } from "@/features/attendance/components/attendance-session-form";
+import { AttendanceRecordForm } from "@/features/attendance/components/attendance-record-form";
+import { SupabaseSetupBanner } from "@/components/ui/supabase-setup-banner";
+
+export const metadata = {
+  title: "Attendance Tracker",
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function AttendancePage() {
+  const supabaseReady = isSupabaseConfigured();
+  const session = await getCurrentSession();
+  const canManage = session?.role === "faculty" || session?.role === "admin";
+
+  const { summaries, sessions, sections, subjects, error } = session
+    ? await getAttendanceDashboardData(session.userId)
+    : {
+        summaries: [],
+        sessions: [],
+        sections: [],
+        subjects: [],
+        error: undefined,
+      };
+
+  const sessionOptions = sessions.map((s) => ({
+    id: s.id,
+    label: `${s.session_date} · ${s.subjectLabel} (${s.sectionLabel})`,
+  }));
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6">
+      <header className="flex items-center gap-3">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
+          <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div>
+          <h1 className="text-xl font-semibold text-slate-900">
+            Attendance Tracker
+          </h1>
+          <p className="text-xs text-slate-500">
+            Subject-wise attendance tracking with shortage alerts below{" "}
+            {MIN_ATTENDANCE_THRESHOLD}%.
+          </p>
+        </div>
+      </header>
+
+      {!supabaseReady ? (
+        <SupabaseSetupBanner moduleName="Attendance Tracker" />
+      ) : !session ? (
+        <SupabaseSetupBanner moduleName="Attendance Tracker" requiresAuth />
+      ) : null}
+
+      {canManage ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <AttendanceSessionForm sections={sections} subjects={subjects} />
+          <AttendanceRecordForm sessions={sessionOptions} />
+        </div>
+      ) : null}
+
+      {error ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+          Could not load attendance data: {error}
+        </p>
+      ) : null}
+
+      {session ? (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold text-slate-900">
+            Your Subject Attendance Summary
+          </h2>
+          {summaries.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+              No attendance records logged for your account yet.
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {summaries.map((item) => {
+                const isLow = item.percentage < MIN_ATTENDANCE_THRESHOLD;
+                return (
+                  <article
+                    key={item.subjectId}
+                    className="rounded-xl border border-slate-200 bg-white p-5"
+                  >
+                    <p className="text-xs font-medium text-slate-600">
+                      {item.subjectLabel}
+                    </p>
+                    <div className="mt-2 flex items-baseline justify-between gap-2">
+                      <span className="text-2xl font-semibold text-slate-900">
+                        {item.percentage}%
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        {item.attended} / {item.total} sessions
+                      </span>
+                    </div>
+                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className={`h-full rounded-full ${
+                          isLow ? "bg-amber-500" : "bg-emerald-600"
+                        }`}
+                        style={{ width: `${Math.min(100, item.percentage)}%` }}
+                      />
+                    </div>
+                    {isLow ? (
+                      <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-amber-700">
+                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                        Below {MIN_ATTENDANCE_THRESHOLD}% threshold
+                      </p>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      ) : null}
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold text-slate-900">
+          Recent Class Sessions
+        </h2>
+        {sessions.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            No attendance sessions available yet.
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <ul className="divide-y divide-slate-200">
+              {sessions.map((s) => {
+                const canDelete =
+                  session?.role === "admin" || session?.userId === s.faculty_id;
+                return (
+                  <li
+                    key={s.id}
+                    className="flex items-start justify-between gap-4 p-4"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-semibold text-slate-800">
+                          {s.session_date}
+                          {s.start_time ? ` · ${s.start_time.slice(0, 5)}` : ""}
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                          {s.sectionLabel}
+                        </span>
+                        <span className="text-[11px] text-slate-500">
+                          {s.recordCount} marked
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-slate-900">
+                        {s.subjectLabel}
+                      </p>
+                      {s.topic ? (
+                        <p className="mt-0.5 text-xs text-slate-600">{s.topic}</p>
+                      ) : null}
+                    </div>
+
+                    {canDelete ? (
+                      <form action={deleteAttendanceSessionAction}>
+                        <input type="hidden" name="id" value={s.id} />
+                        <button
+                          type="submit"
+                          aria-label={`Delete session on ${s.session_date}`}
+                          className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </form>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

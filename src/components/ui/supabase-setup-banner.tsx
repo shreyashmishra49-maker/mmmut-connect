@@ -43,10 +43,10 @@ export function SupabaseSetupBanner({
                 and apply migrations{" "}
                 <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
                   0001
-                </code>{" "}
-                and{" "}
+                </code>
+                –
                 <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
-                  0002
+                  0003
                 </code>{" "}
                 to connect live records.
               </>
