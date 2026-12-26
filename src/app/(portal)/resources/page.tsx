@@ -8,6 +8,7 @@ import {
   RESOURCE_TYPE_LABELS,
 } from "@/features/resources/schemas";
 import { ResourceUploadForm } from "@/features/resources/components/resource-upload-form";
+import { OpenLibraryBrowser } from "@/features/resources/components/open-library-browser";
 
 export const metadata = {
   title: "Digital Library",
@@ -139,6 +140,11 @@ export default async function ResourcesPage({
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* Free Branch / Year / Semester Open-Access Textbooks & PDFs */}
+      <section className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10">
+        <OpenLibraryBrowser />
       </section>
 
       {/* Functional Upload & Private Signed-URL Downloads Section */}
