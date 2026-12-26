@@ -22,19 +22,18 @@ export default async function PortalLayout({
     : CAMPUS_MODULES;
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
-        <div className="border-b border-slate-200 px-5 py-4">
+    <div className="flex min-h-screen bg-[#f3f4f6] text-[#102a43]">
+      {/* Deep Navy Brand Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col bg-[#102a43] text-white lg:flex">
+        <div className="border-b border-white/10 px-5 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-semibold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563eb] text-xs font-bold text-white">
               MC
             </span>
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-slate-900">
-                MMMUT Connect
-              </p>
-              <p className="text-[11px] text-slate-500">
-                {session ? ROLE_LABELS[session.role] : "Portal Preview"}
+              <p className="text-sm font-bold text-white">MMMUT UniConnect</p>
+              <p className="text-[11px] text-[#dbeafe]/80">
+                {session ? ROLE_LABELS[session.role] : "Campus Portal"}
               </p>
             </div>
           </Link>
@@ -43,13 +42,13 @@ export default async function PortalLayout({
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
           <Link
             href="/dashboard"
-            className="block rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-900"
+            className="block rounded-lg bg-[#2563eb] px-3 py-2 text-sm font-semibold text-white"
           >
             Overview
           </Link>
           <Link
             href="/profile"
-            className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            className="block rounded-lg px-3 py-2 text-sm text-[#dbeafe] transition hover:bg-white/10 hover:text-white"
           >
             Profile
           </Link>
@@ -57,31 +56,34 @@ export default async function PortalLayout({
           {session?.role === "admin" ? (
             <Link
               href="/admin"
-              className="mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+              className="mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#dbeafe] transition hover:bg-white/10 hover:text-white"
             >
               <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Admin Console</span>
             </Link>
           ) : null}
 
-          <p className="px-3 pt-4 pb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          <p className="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-wider text-[#c3cad0]/70 uppercase">
             Modules
           </p>
           {visibleModules.map((mod) => (
             <Link
               key={mod.id}
               href={mod.href}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-[#dbeafe]/90 transition hover:bg-white/10 hover:text-white"
             >
-              <ModuleIcon name={mod.iconName} className="h-4 w-4 shrink-0" />
+              <ModuleIcon
+                name={mod.iconName}
+                className="h-4 w-4 shrink-0 text-[#60a5fa]"
+              />
               <span className="truncate">{mod.title}</span>
             </Link>
           ))}
         </nav>
 
-        <div className="border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
+        <div className="border-t border-white/10 px-5 py-3 text-xs text-[#c3cad0]">
           {session
-            ? `Signed in as ${session.email}`
+            ? session.email
             : supabaseReady
               ? "Not signed in"
               : "Connect Supabase in .env.local"}
@@ -89,19 +91,19 @@ export default async function PortalLayout({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3.5">
+        <header className="flex items-center justify-between gap-4 border-b border-[#c3cad0]/70 bg-white px-6 py-3.5">
           <div>
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-bold text-[#102a43]">
               {session
                 ? `${ROLE_LABELS[session.role]} Portal`
-                : "Campus Portal Preview"}
+                : "Campus Portal"}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#647585]">
               {session
                 ? session.profile?.is_verified
-                  ? "Verified account"
+                  ? "Verified university account"
                   : "Account pending institutional verification"
-                : "Phase 1 foundation · Auth & RBAC ready"}
+                : "MMMUT UniConnect · Unified Digital Campus Ecosystem"}
             </p>
           </div>
 
@@ -111,14 +113,14 @@ export default async function PortalLayout({
             ) : (
               <Link
                 href="/login"
-                className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                className="rounded-lg bg-[#2563eb] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
               >
-                Sign in
+                Login Now
               </Link>
             )}
             <Link
               href="/"
-              className="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-[#c3cad0] bg-white px-3 py-1.5 text-xs font-medium text-[#102a43] transition hover:bg-[#f3f4f6]"
             >
               Home
             </Link>

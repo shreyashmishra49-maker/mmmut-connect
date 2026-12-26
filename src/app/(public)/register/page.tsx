@@ -13,33 +13,44 @@ export default function RegisterPage() {
   const supabaseReady = isSupabaseConfigured();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
-          <UserPlus className="h-5 w-5" aria-hidden="true" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#001848] via-[#102a43] to-[#1a3a5c] px-6 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-white p-8 shadow-xl">
+        <div className="flex items-center gap-3">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm">
+            <UserPlus className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-xs font-bold tracking-wider text-[#2563eb] uppercase">
+              MMMUT UniConnect
+            </p>
+            <h1 className="text-lg font-bold text-[#102a43]">
+              Create student account
+            </h1>
+          </div>
         </div>
 
-        <h1 className="mt-5 text-xl font-semibold text-slate-900">
-          Create a student account
-        </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-[#647585]">
           Self-registration creates an unverified{" "}
-          <span className="font-medium text-slate-800">Student</span> profile.
+          <span className="font-semibold text-[#102a43]">Student</span> profile.
           Faculty and Administrator roles are assigned strictly by
           administrators.
         </p>
 
         {!supabaseReady ? (
-          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-800">
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-800">
             <p className="font-semibold">Supabase not configured yet</p>
             <p className="mt-1">
               Configure{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
                 .env.local
               </code>{" "}
-              and run migration{" "}
+              and apply migrations{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
-                0001_core_identity_and_academics.sql
+                0001
+              </code>
+              –
+              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
+                0005
               </code>{" "}
               before registering users.
             </p>
@@ -48,20 +59,20 @@ export default function RegisterPage() {
 
         <RegisterForm enabled={supabaseReady} />
 
-        <p className="mt-5 text-center text-xs text-slate-600">
+        <p className="mt-5 text-center text-xs text-[#647585]">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-medium text-slate-900 underline underline-offset-4 hover:text-slate-700"
+            className="font-semibold text-[#2563eb] hover:text-[#1d4ed8] hover:underline"
           >
             Sign in
           </Link>
         </p>
 
-        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
+        <div className="mt-6 flex items-center justify-between border-t border-[#f3f4f6] pt-4 text-sm">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 font-medium text-[#647585] hover:text-[#102a43]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Home

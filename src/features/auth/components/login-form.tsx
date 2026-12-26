@@ -61,7 +61,7 @@ export function LoginForm({ enabled }: { enabled: boolean }) {
       <button
         type="submit"
         disabled={!enabled || pending}
-        className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="w-full rounded-lg bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:bg-[#c3cad0]"
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>

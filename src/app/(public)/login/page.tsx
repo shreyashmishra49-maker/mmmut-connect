@@ -18,21 +18,27 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
-          <Lock className="h-5 w-5" aria-hidden="true" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#001848] via-[#102a43] to-[#1a3a5c] px-6 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-white p-8 shadow-xl">
+        <div className="flex items-center gap-3">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm">
+            <Lock className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-xs font-bold tracking-wider text-[#2563eb] uppercase">
+              MMMUT UniConnect
+            </p>
+            <h1 className="text-lg font-bold text-[#102a43]">Sign in</h1>
+          </div>
         </div>
 
-        <h1 className="mt-5 text-xl font-semibold text-slate-900">
-          Sign in to MMMUT Connect
-        </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-          Sign in with your Supabase-registered campus account.
+        <p className="mt-3 text-sm leading-relaxed text-[#647585]">
+          Access your unified campus portal with your Supabase-registered
+          account.
         </p>
 
         {!supabaseReady ? (
-          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-800">
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-800">
             <p className="font-semibold">Supabase not configured yet</p>
             <p className="mt-1">
               Copy{" "}
@@ -60,29 +66,29 @@ export default async function LoginPage({
 
         <LoginForm enabled={supabaseReady} />
 
-        <p className="mt-5 text-center text-xs text-slate-600">
+        <p className="mt-5 text-center text-xs text-[#647585]">
           New student?{" "}
           <Link
             href="/register"
-            className="font-medium text-slate-900 underline underline-offset-4 hover:text-slate-700"
+            className="font-semibold text-[#2563eb] hover:text-[#1d4ed8] hover:underline"
           >
             Create an account
           </Link>
         </p>
 
-        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
+        <div className="mt-6 flex items-center justify-between border-t border-[#f3f4f6] pt-4 text-sm">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 font-medium text-[#647585] hover:text-[#102a43]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Home
           </Link>
           <Link
             href="/dashboard"
-            className="font-medium text-slate-700 hover:text-slate-900"
+            className="font-medium text-[#102a43] hover:text-[#2563eb]"
           >
-            Portal shell
+            Explore Portal
           </Link>
         </div>
       </div>

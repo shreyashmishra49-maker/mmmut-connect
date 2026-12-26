@@ -1,15 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
+
+  /* MMMUT UniConnect design tokens */
+  --color-navy-950: #001848;
+  --color-navy-900: #102a43;
+  --color-navy-800: #1a3a5c;
+  --color-navy-700: #284b6e;
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-hover: #1d4ed8;
+  --color-brand-tint: #dbeafe;
+  --color-brand-mist: #eef4ff;
+  --color-campus-bg: #f3f4f6;
+  --color-campus-border: #c3cad0;
+  --color-campus-muted: #647585;
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f3f4f6;
+  --foreground: #102a43;
 }
 
 body {

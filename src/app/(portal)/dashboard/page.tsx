@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Shield } from "lucide-react";
+import { ArrowRight, Shield } from "lucide-react";
 import { CAMPUS_MODULES } from "@/lib/constants/modules";
 import { ROLE_LABELS } from "@/lib/auth/roles";
 import { getCurrentSession } from "@/lib/auth/session";
@@ -21,57 +21,61 @@ export default async function DashboardPage() {
     : CAMPUS_MODULES;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-lg font-semibold text-slate-900">
+    <div className="mx-auto max-w-6xl space-y-6">
+      <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-[#001848] via-[#102a43] to-[#1a3a5c] p-6 text-white shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-widest text-[#93c5fd] uppercase">
+              MMMUT UniConnect
+            </p>
+            <h1 className="mt-1.5 text-2xl font-bold tracking-tight">
               {session
                 ? `Welcome${session.profile?.full_name ? `, ${session.profile.full_name}` : ""}`
-                : "Portal Workspace (Phase 1 Foundation)"}
+                : "Student & Campus Dashboard"}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-[#dbeafe]/90">
               {session
-                ? `Active role: ${ROLE_LABELS[session.role]}. Modules below reflect your role permissions.`
+                ? `Active role: ${ROLE_LABELS[session.role]}. Modules below reflect your authorized access.`
                 : supabaseReady
-                  ? "Sign in to view your role-specific dashboard and protected modules."
-                  : "Auth routes, SQL migration (0001_core_identity_and_academics.sql), RLS policies, and role guards are ready. Connect Supabase in .env.local to activate live sessions."}
+                  ? "Sign in to load your personalized attendance, timetable, notices, fees, and exam records."
+                  : "All 10 campus modules are wired and ready. Connect your Supabase project in .env.local to activate live authentication and university data."}
             </p>
           </div>
 
           {session?.role === "admin" ? (
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
             >
-              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+              <Shield className="h-4 w-4" aria-hidden="true" />
               Open Admin Console
+            </Link>
+          ) : !session ? (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1d4ed8]"
+            >
+              Login Now
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           ) : null}
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visibleModules.map((mod) => (
-          <article
+          <Link
             key={mod.id}
+            href={mod.href}
             id={mod.id}
-            className="scroll-mt-6 rounded-xl border border-slate-200 bg-white p-5"
+            className="group flex scroll-mt-6 flex-col rounded-2xl border border-[#c3cad0]/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#2563eb]/50 hover:shadow-md"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                  <ModuleIcon name={mod.iconName} className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
-                    {mod.title}
-                  </h2>
-                  <p className="text-xs text-slate-500">Scheduled: {mod.phase}</p>
-                </div>
-              </div>
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe] text-[#2563eb] transition group-hover:bg-[#2563eb] group-hover:text-white">
+                <ModuleIcon name={mod.iconName} className="h-5 w-5" />
+              </span>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                   mod.status === "ready"
                     ? "bg-emerald-50 text-emerald-700"
                     : "bg-amber-50 text-amber-700"
@@ -81,31 +85,30 @@ export default async function DashboardPage() {
               </span>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <h2 className="mt-4 text-base font-bold text-[#102a43] group-hover:text-[#2563eb]">
+              {mod.title}
+            </h2>
+            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#647585]">
               {mod.description}
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f3f4f6] pt-3">
               <div className="flex flex-wrap gap-1.5">
                 {mod.roles.map((role) => (
                   <span
                     key={role}
-                    className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                    className="rounded bg-[#f3f4f6] px-2 py-0.5 text-[11px] font-medium text-[#647585]"
                   >
                     {ROLE_LABELS[role]}
                   </span>
                 ))}
               </div>
-              {mod.status === "ready" ? (
-                <Link
-                  href={mod.href}
-                  className="text-xs font-medium text-slate-900 underline underline-offset-4 hover:text-slate-700"
-                >
-                  Open
-                </Link>
-              ) : null}
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb]">
+                Open
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </div>
-          </article>
+          </Link>
         ))}
       </section>
     </div>
